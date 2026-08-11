@@ -75,8 +75,8 @@ class NextSentPred(nn.Module):
 class EncoderOnly(nn.Module):
     def __init__(self, vocabSize=123, embedDim = 192, numHeads = 12,
                  numLayers = 12, numPosEmbeading=128, padIdx = 0,
-                 Same_Weights_Out_EMbed = True,cfgDict = None,
-                 mlm_mul_fac = 0, gamma = 1):
+                 Same_Weights_Out_EMbed = True, cfgDict = None,
+                 mlm_mul_fac = 0, gamma = 1, C1 = 1, C2 = 1):
         super().__init__()
         if cfgDict == None:
             embedDim = int(int(embedDim / numHeads) * numHeads)
@@ -88,7 +88,9 @@ class EncoderOnly(nn.Module):
                             "padIdx" : padIdx,
                             "Same_Weights_Out_EMbed" : Same_Weights_Out_EMbed,
                             "mlm_mul_fac" : mlm_mul_fac,
-                            "gamma": gamma
+                            "gamma": gamma,
+                            'C1' : C1,
+                            'C2' : C2
                             }
         else:
             self.cfgDict = cfgDict
@@ -100,6 +102,14 @@ class EncoderOnly(nn.Module):
             numLayers = self.cfgDict["numLayers"]
             Same_Weights_Out_EMbed = bool(self.cfgDict["Same_Weights_Out_EMbed"])
             gamma = self.cfgDict["gamma"]
+            if 'C1' in self.cfgDict:
+                C1 = self.cfgDict["C1"]
+            else:
+                C1 = 1
+            if 'C2' in self.cfgDict:
+                C2 = self.cfgDict["C2"]
+            else:
+                C2 = 1
             if "mlm_mul_fac" in self.cfgDict:
                 mlm_mul_fac = self.cfgDict["mlm_mul_fac"]
             else:
@@ -113,7 +123,14 @@ class EncoderOnly(nn.Module):
             self.MLM = MaskedLangModeling(vocabSize, embedDim,self.Embead.Embead,mul_fac=mlm_mul_fac)
         else:
             self.MLM = MaskedLangModeling(vocabSize, embedDim,mul_fac=mlm_mul_fac)
-
+        # Buffers
+        device = next(self.parameters()).device
+        l = torch.arange(1,self.cfgDict["numLayers"] * 2 + 1,step=1, dtype=torch.float,device=device)
+        l = l.reshape(-1, 2)
+        self.register_buffer("Out_Scale_Create_List", l)
+        l2 = torch.tensor([C1, C2], dtype=torch.float, device=device)
+        l2 = 1 / l2
+        self.register_buffer("Cs", l2)
         self.Update_Out_Scale_List_No_Check(gamma)
 
     def Update_Out_Scale_List(self, gamma):
@@ -123,11 +140,8 @@ class EncoderOnly(nn.Module):
         
     def Update_Out_Scale_List_No_Check(self, gamma):
         self.cfgDict['gamma'] = gamma
-        device = next(self.parameters()).device
-        l = torch.arange(1,self.cfgDict["numLayers"] * 2 + 1,step=1,
-                         dtype=torch.float,device=device)
-        l = l ** (-float(gamma))
-        l = l.reshape(-1, 2)
+        l = self.Out_Scale_Create_List ** (-gamma)
+        l = l * self.Cs
         self.register_buffer("Out_Scale_List", l)
 
     def forward(self, tokens, mask = None):
@@ -175,4 +189,8 @@ class EncoderOnly(nn.Module):
             block.requires_grad_(True)
             self.Blocks.append(block)
         self.cfgDict["numLayers"] += num_blocks
+        device = next(self.parameters()).device
+        l = torch.arange(1,self.cfgDict["numLayers"] * 2 + 1,step=1, dtype=torch.float,device=device)
+        l = l.reshape(-1, 2)
+        self.register_buffer("Out_Scale_Create_List", l)
         self.Update_Out_Scale_List_No_Check(self.cfgDict["gamma"])

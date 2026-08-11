@@ -176,7 +176,82 @@ class Optimizer_Class():
     def zero_grad(self):
         self.optim.zero_grad()
 
+class Optimizer_Class_CLT_GradScale():
+    def __init__(self, optim, step_every = 1):
+        self.optim = optim
+        self.step_every = step_every
+    def __call__(self, model, loss, i, num_mini_batchs,epoch_no,tot_epochs, d_set_no):
+        l = loss["MLM_Loss"] / self.step_every
+        l.backward()
+        i += 1
+        if i % self.step_every == 0 or i==num_mini_batchs:
+            if model.Out_Scale_List is not None:
+                for Block, scale in zip(model.Blocks,model.Out_Scale_List):
+                    mul = 1/scale[0].detach()
+                    if torch.logical_or(torch.isnan(mul), torch.isinf(mul)).any():
+                        mul.fill_(1)
+                    for p in Block.Attantion.parameters():
+                        if p.grad is not None:
+                            p.grad.mul_(mul)
+                    mul = 1/scale[1].detach()
+                    if torch.logical_or(torch.isnan(mul), torch.isinf(mul)).any():
+                        mul.fill_(1)
+                    for p in Block.MLP.parameters():
+                        if p.grad is not None:
+                            p.grad.mul_(mul)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+            self.optim.step()
+            self.optim.zero_grad()
 
+    def zero_grad(self):
+        self.optim.zero_grad()
+
+
+class Optimizer_Class_CLT_L2_GradScale():
+    def __init__(self, optim, step_every = 1,l2_lamda = 1e-5):
+        self.optim = optim
+        self.step_every = step_every
+        self.l2_lamda = l2_lamda
+    def __call__(self, model, loss, i, num_mini_batchs,epoch_no,tot_epochs, d_set_no):
+        l = loss["MLM_Loss"] / self.step_every
+        l.backward()
+        i += 1
+        if i % self.step_every == 0 or i==num_mini_batchs:
+            w_norm = torch.tensor(0.0, device=l.device)
+            for Block in model.Blocks:
+                q_w, k_w, v_w = torch.chunk(Block.Attantion.in_proj_weight, 3, dim=0)
+                q_b, k_b, v_b = torch.chunk(Block.Attantion.in_proj_bias, 3, dim=0)
+                w_norm = w_norm + self.l2_lamda * (v_w.norm() ** 2)
+                w_norm = w_norm + self.l2_lamda * (v_b.norm() ** 2)
+                for p in Block.Attantion.out_proj.parameters():
+                    w_norm = w_norm + self.l2_lamda * (p.norm() ** 2)
+                for p in Block.MLP.parameters():
+                    w_norm = w_norm + self.l2_lamda * (p.norm() ** 2)
+
+            if model.Out_Scale_List is not None:
+                for Block, scale in zip(model.Blocks,model.Out_Scale_List):
+                    mul = 1/scale[0].detach()
+                    if torch.logical_or(torch.isnan(mul), torch.isinf(mul)).any():
+                        mul.fill_(1)
+                    for p in Block.Attantion.parameters():
+                        if p.grad is not None:
+                            p.grad.mul_(mul)
+
+                    mul = 1/scale[1].detach()
+                    if torch.logical_or(torch.isnan(mul), torch.isinf(mul)).any():
+                        mul.fill_(1)
+                    for p in Block.MLP.parameters():
+                        if p.grad is not None:
+                            p.grad.mul_(mul)
+            w_norm.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+            self.optim.step()
+            self.optim.zero_grad()
+
+
+    def zero_grad(self):
+        self.optim.zero_grad()
+        
 # class Optimizer_Class_With_Grad_Scaleing():
 #     def __init__(self, optim, step_every = 1):
 #         self.optim = optim
@@ -212,12 +287,12 @@ class Optimizer_Class_L2_Level_Wise():
         l.backward()
         if i % self.step_every == 0 or i==num_mini_batchs:
             w_norm = torch.tensor(0.0, device=l.device)
-            num_blocks = len(model.Blocks)
+            num_blocks = len(model.Blocks) * 2
             for block_idx, Block in enumerate(model.Blocks):
-                for q in Block.MLP.parameters():
-                    w_norm += (self.target * float(block_idx + 1) / num_blocks) * q.norm()**2
                 for q in Block.Attantion.parameters():
-                    w_norm += (self.target * float(block_idx + 1) / num_blocks) * q.norm()**2
+                    w_norm += (self.target * float(2*block_idx + 1) / num_blocks) * q.norm()**2
+                for q in Block.MLP.parameters():
+                    w_norm += (self.target * float(2*block_idx + 2) / num_blocks) * q.norm()**2
             w_norm.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             self.optim.step()
@@ -225,6 +300,34 @@ class Optimizer_Class_L2_Level_Wise():
     def zero_grad(self):
         self.optim.zero_grad()
 
+class Optimizer_Class_L2_Level_Wise_No_Q_K():
+    def __init__(self, optim, step_every = 1,target = 1e-4):
+        self.optim = optim
+        self.step_every = step_every
+        self.target = target
+    def __call__(self, model, loss, i, num_mini_batchs,epoch_no,tot_epochs, d_set_no):
+        l = loss["MLM_Loss"] / self.step_every
+        i += 1
+
+        l.backward()
+        if i % self.step_every == 0 or i==num_mini_batchs:
+            w_norm = torch.tensor(0.0, device=l.device)
+            num_blocks = len(model.Blocks) * 2
+            for block_idx, Block in enumerate(model.Blocks):
+                q_w, k_w, v_w = torch.chunk(Block.Attantion.in_proj_weight, 3, dim=0)
+                q_b, k_b, v_b = torch.chunk(Block.Attantion.in_proj_bias, 3, dim=0)
+                w_norm += (self.target * float(2 * block_idx + 1) / num_blocks) * v_w.norm()**2
+                w_norm += (self.target * float(2 * block_idx + 1) / num_blocks) * v_b.norm()**2
+                for q in Block.Attantion.out_proj.parameters():
+                    w_norm += (self.target * float(2 * block_idx + 1) / num_blocks) * (q.norm() ** 2)
+                for q in Block.MLP.parameters():
+                    w_norm += (self.target * float(2*block_idx + 2) / num_blocks) * q.norm()**2
+            w_norm.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+            self.optim.step()
+            self.optim.zero_grad()
+    def zero_grad(self):
+        self.optim.zero_grad()
 class Optimizer_Class_L2_Uniform():
     def __init__(self, optim, step_every = 1,target = 1e-4):
         self.optim = optim
@@ -319,7 +422,7 @@ class Scheduler_Class():
             self.total_steps += 1
 
 class Scheduler_Class_CLT():
-    def __init__(self, scheduler, gamma_max, gamma_min, gama_scheduler_steps,
+    def __init__(self, scheduler, gamma_max, gamma_min, gama_scheduler_steps, pol = 1,
                  step_every = 1, call_functions = []):
         self.sched = scheduler
         self.step_every = step_every
@@ -331,11 +434,11 @@ class Scheduler_Class_CLT():
         self.gamma_min = gamma_min
         self.gama_scheduler_steps = gama_scheduler_steps
         self.gamma_delta = float(gamma_max - gamma_min)
-
+        self.pol = pol
     def Get_New_Gamma_LinerLR(self):
         if self.total_steps >= self.gama_scheduler_steps:
             return self.gamma_min
-        x = self.gamma_max - self.gamma_delta * max(0, self.total_steps) / max(1, self.gama_scheduler_steps)
+        x = self.gamma_min + self.gamma_delta * (1.0 - max(0, self.total_steps) / max(1, self.gama_scheduler_steps)) ** self.pol
         return x
 
     def __call__(self, model,i, num_mini_batchs,epoch_no, tot_epochs, d_set_no):
