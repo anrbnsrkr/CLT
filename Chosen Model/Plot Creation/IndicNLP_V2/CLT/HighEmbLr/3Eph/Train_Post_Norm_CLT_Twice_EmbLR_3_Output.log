@@ -1,0 +1,1070 @@
+nohup: ignoring input
+dict_keys(['input_ids', 'attention_mask']) dict_keys(['input_ids', 'attention_mask'])
+tensor([[    2,  1232,   205,  ...,     0,     0,     0],
+        [    2,  3220,   917,  ...,     3,     0,     0],
+        [    2,  2025,  2886,  ...,     0,     0,     0],
+        ...,
+        [    2,  1594,    17,  ..., 30274, 17276,     3],
+        [    2,  2161,  1333,  ...,     0,     0,     0],
+        [    2,   205,  1014,  ...,     0,     0,     0]], dtype=torch.int16)
+tensor([[False, False, False,  ...,  True,  True,  True],
+        [False, False, False,  ..., False,  True,  True],
+        [False, False, False,  ...,  True,  True,  True],
+        ...,
+        [False, False, False,  ..., False, False, False],
+        [False, False, False,  ...,  True,  True,  True],
+        [False, False, False,  ...,  True,  True,  True]])
+tensor([[    2,   205,  6811,  ..., 22850,  3467,     3],
+        [    2,   964,   927,  ...,  4296,  1557,     3],
+        [    2,  2545,    65,  ...,     0,     0,     0],
+        ...,
+        [    2,  7513,   794,  ..., 12790, 15179,     3],
+        [    2,  3131,  1916,  ...,  1194,  5236,     3],
+        [    2,  9341,  1838,  ...,  2545,    65,     3]], dtype=torch.int16)
+tensor([[False, False, False,  ..., False, False, False],
+        [False, False, False,  ..., False, False, False],
+        [False, False, False,  ...,  True,  True,  True],
+        ...,
+        [False, False, False,  ..., False, False, False],
+        [False, False, False,  ..., False, False, False],
+        [False, False, False,  ..., False, False, False]])
+EncoderOnly(
+  (Embead): BERTmbeadings(
+    (Embead): Embedding(32000, 288, padding_idx=0)
+    (PosEmbead): Embedding(128, 288)
+    (Norm): LayerNorm((288,), eps=1e-05, elementwise_affine=True, bias=True)
+  )
+  (Blocks): ModuleList(
+    (0-17): 18 x EncoderBLock(
+      (Attantion): MultiheadAttention(
+        (out_proj): NonDynamicallyQuantizableLinear(in_features=288, out_features=288, bias=True)
+      )
+      (MLP): Sequential(
+        (0): Linear(in_features=288, out_features=1152, bias=True)
+        (1): GELU(approximate='none')
+        (2): Linear(in_features=1152, out_features=288, bias=True)
+      )
+      (Norm1): LayerNorm((288,), eps=1e-05, elementwise_affine=True, bias=True)
+      (Norm2): LayerNorm((288,), eps=1e-05, elementwise_affine=True, bias=True)
+      (Drop1): Dropout(p=0.1, inplace=True)
+      (Drop2): Dropout(p=0.1, inplace=True)
+    )
+  )
+  (MLM): MaskedLangModeling(
+    (MLP): Sequential(
+      (0): Linear(in_features=288, out_features=288, bias=True)
+      (1): GELU(approximate='none')
+      (2): LayerNorm((288,), eps=1e-05, elementwise_affine=True, bias=True)
+    )
+    (Pread): Linear(in_features=288, out_features=32000, bias=True)
+  )
+)
+tensor([[0.6667, 0.1321],
+        [0.2925, 0.0786],
+        [0.1994, 0.0580],
+        [0.1549, 0.0467],
+        [0.1283, 0.0395],
+        [0.1104, 0.0345],
+        [0.0974, 0.0307],
+        [0.0875, 0.0278],
+        [0.0796, 0.0254],
+        [0.0733, 0.0235],
+        [0.0680, 0.0219],
+        [0.0635, 0.0205],
+        [0.0596, 0.0193],
+        [0.0563, 0.0183],
+        [0.0533, 0.0173],
+        [0.0507, 0.0165],
+        [0.0484, 0.0158],
+        [0.0463, 0.0151]], device='cuda:0')
+Total Params 27352544
+Total Train tokens 1084461015
+Param, Token ratio 1 : 39.647537538007434
+Same MLM and Embead weight: True
+2
+Skipped param of shape: torch.Size([32000, 288]) in module 0
+Skipped param of shape: torch.Size([32000, 288]) in module 2
+Skipped param of shape: torch.Size([128, 288]) in module 2
+Epoch Number: 1 / 3
+Training
+Step 1141,Epoch 1: {'MLM_Loss': '6.495212', 'MLM_Accu': '0.209458', 'Overall_Accu': '0.669232'}
+Step 2283,Epoch 1: {'MLM_Loss': '5.349877', 'MLM_Accu': '0.289717', 'Overall_Accu': '0.756508'}
+Step 3425,Epoch 1: {'MLM_Loss': '4.787496', 'MLM_Accu': '0.332779', 'Overall_Accu': '0.789990'}
+Step 4567,Epoch 1: {'MLM_Loss': '4.445622', 'MLM_Accu': '0.360219', 'Overall_Accu': '0.808366'}
+Step 5709,Epoch 1: {'MLM_Loss': '4.211000', 'MLM_Accu': '0.379644', 'Overall_Accu': '0.820177'}
+Step 6851,Epoch 1: {'MLM_Loss': '4.037514', 'MLM_Accu': '0.394329', 'Overall_Accu': '0.828557'}
+Step 7993,Epoch 1: {'MLM_Loss': '3.903037', 'MLM_Accu': '0.405950', 'Overall_Accu': '0.834874'}
+Step 9135,Epoch 1: {'MLM_Loss': '3.794307', 'MLM_Accu': '0.415504', 'Overall_Accu': '0.839838'}
+Step 10277,Epoch 1: {'MLM_Loss': '3.704329', 'MLM_Accu': '0.423564', 'Overall_Accu': '0.843883'}
+Step 11419,Epoch 1: {'MLM_Loss': '3.628721', 'MLM_Accu': '0.430392', 'Overall_Accu': '0.847247'}
+Step 12561,Epoch 1: {'MLM_Loss': '3.563406', 'MLM_Accu': '0.436375', 'Overall_Accu': '0.850103'}
+Step 13703,Epoch 1: {'MLM_Loss': '3.506712', 'MLM_Accu': '0.441616', 'Overall_Accu': '0.852577'}
+Step 14845,Epoch 1: {'MLM_Loss': '3.456620', 'MLM_Accu': '0.446298', 'Overall_Accu': '0.854744'}
+Step 15987,Epoch 1: {'MLM_Loss': '3.411925', 'MLM_Accu': '0.450509', 'Overall_Accu': '0.856658'}
+Step 17129,Epoch 1: {'MLM_Loss': '3.371581', 'MLM_Accu': '0.454349', 'Overall_Accu': '0.858372'}
+Step 18271,Epoch 1: {'MLM_Loss': '3.335040', 'MLM_Accu': '0.457857', 'Overall_Accu': '0.859920'}
+Step 19413,Epoch 1: {'MLM_Loss': '3.301802', 'MLM_Accu': '0.461066', 'Overall_Accu': '0.861328'}
+Step 20555,Epoch 1: {'MLM_Loss': '3.271030', 'MLM_Accu': '0.464061', 'Overall_Accu': '0.862621'}
+Step 21697,Epoch 1: {'MLM_Loss': '3.242627', 'MLM_Accu': '0.466853', 'Overall_Accu': '0.863814'}
+Step 22839,Epoch 1: {'MLM_Loss': '3.216250', 'MLM_Accu': '0.469458', 'Overall_Accu': '0.864919'}
+Step 22842,Epoch 1: {'MLM_Loss': '3.216186', 'MLM_Accu': '0.469464', 'Overall_Accu': '0.864922'}
+Validation
+Step 284,Epoch 1: {'MLM_Loss': '2.609453', 'MLM_Accu': '0.532865', 'Overall_Accu': '0.891653'}
+Step 569,Epoch 1: {'MLM_Loss': '2.606122', 'MLM_Accu': '0.533581', 'Overall_Accu': '0.891733'}
+Step 854,Epoch 1: {'MLM_Loss': '2.604659', 'MLM_Accu': '0.533708', 'Overall_Accu': '0.891770'}
+Step 1139,Epoch 1: {'MLM_Loss': '2.605453', 'MLM_Accu': '0.533629', 'Overall_Accu': '0.891736'}
+Step 1424,Epoch 1: {'MLM_Loss': '2.605702', 'MLM_Accu': '0.533476', 'Overall_Accu': '0.891704'}
+Step 1709,Epoch 1: {'MLM_Loss': '2.605578', 'MLM_Accu': '0.533480', 'Overall_Accu': '0.891688'}
+Step 1994,Epoch 1: {'MLM_Loss': '2.605520', 'MLM_Accu': '0.533466', 'Overall_Accu': '0.891708'}
+Step 2279,Epoch 1: {'MLM_Loss': '2.605442', 'MLM_Accu': '0.533467', 'Overall_Accu': '0.891718'}
+Step 2564,Epoch 1: {'MLM_Loss': '2.605138', 'MLM_Accu': '0.533555', 'Overall_Accu': '0.891741'}
+Step 2849,Epoch 1: {'MLM_Loss': '2.605352', 'MLM_Accu': '0.533540', 'Overall_Accu': '0.891743'}
+Step 3134,Epoch 1: {'MLM_Loss': '2.605151', 'MLM_Accu': '0.533535', 'Overall_Accu': '0.891734'}
+Step 3419,Epoch 1: {'MLM_Loss': '2.605012', 'MLM_Accu': '0.533535', 'Overall_Accu': '0.891734'}
+Step 3704,Epoch 1: {'MLM_Loss': '2.605015', 'MLM_Accu': '0.533543', 'Overall_Accu': '0.891740'}
+Step 3989,Epoch 1: {'MLM_Loss': '2.604843', 'MLM_Accu': '0.533573', 'Overall_Accu': '0.891742'}
+Step 4274,Epoch 1: {'MLM_Loss': '2.604619', 'MLM_Accu': '0.533631', 'Overall_Accu': '0.891753'}
+Step 4559,Epoch 1: {'MLM_Loss': '2.604774', 'MLM_Accu': '0.533597', 'Overall_Accu': '0.891754'}
+Step 4844,Epoch 1: {'MLM_Loss': '2.604889', 'MLM_Accu': '0.533599', 'Overall_Accu': '0.891757'}
+Step 5129,Epoch 1: {'MLM_Loss': '2.604964', 'MLM_Accu': '0.533596', 'Overall_Accu': '0.891757'}
+Step 5414,Epoch 1: {'MLM_Loss': '2.605020', 'MLM_Accu': '0.533581', 'Overall_Accu': '0.891754'}
+Step 5699,Epoch 1: {'MLM_Loss': '2.605246', 'MLM_Accu': '0.533549', 'Overall_Accu': '0.891744'}
+Step 5710,Epoch 1: {'MLM_Loss': '2.605296', 'MLM_Accu': '0.533540', 'Overall_Accu': '0.891743'}
+torch.Size([864, 288]) 80.92933654785156
+torch.Size([864]) 5.960519313812256
+torch.Size([288, 288]) 21.986621856689453
+torch.Size([288]) 1.5622645616531372
+torch.Size([1152, 288]) 129.84683227539062
+torch.Size([1152]) 11.991925239562988
+torch.Size([288, 1152]) 114.83738708496094
+torch.Size([288]) 3.196524143218994
+torch.Size([288]) 14.891971588134766
+torch.Size([288]) 7.753440856933594
+torch.Size([288]) 11.406682014465332
+torch.Size([288]) 1.5415014028549194
+_______________
+torch.Size([864, 288]) 96.87396240234375
+torch.Size([864]) 5.592501163482666
+torch.Size([288, 288]) 24.128360748291016
+torch.Size([288]) 1.811744213104248
+torch.Size([1152, 288]) 139.9693603515625
+torch.Size([1152]) 7.384747505187988
+torch.Size([288, 1152]) 111.63177490234375
+torch.Size([288]) 3.6298694610595703
+torch.Size([288]) 14.466841697692871
+torch.Size([288]) 3.497516632080078
+torch.Size([288]) 10.488661766052246
+torch.Size([288]) 1.1421613693237305
+_______________
+torch.Size([864, 288]) 99.62138366699219
+torch.Size([864]) 5.507162094116211
+torch.Size([288, 288]) 31.258176803588867
+torch.Size([288]) 0.8001383543014526
+torch.Size([1152, 288]) 140.54075622558594
+torch.Size([1152]) 5.380582332611084
+torch.Size([288, 1152]) 116.48299407958984
+torch.Size([288]) 3.701960802078247
+torch.Size([288]) 14.189348220825195
+torch.Size([288]) 2.1595311164855957
+torch.Size([288]) 11.762040138244629
+torch.Size([288]) 1.0881503820419312
+_______________
+torch.Size([864, 288]) 107.987548828125
+torch.Size([864]) 4.613286018371582
+torch.Size([288, 288]) 31.338733673095703
+torch.Size([288]) 1.856351375579834
+torch.Size([1152, 288]) 143.04827880859375
+torch.Size([1152]) 4.497331619262695
+torch.Size([288, 1152]) 126.38532257080078
+torch.Size([288]) 3.57540225982666
+torch.Size([288]) 14.012004852294922
+torch.Size([288]) 1.8391833305358887
+torch.Size([288]) 12.186092376708984
+torch.Size([288]) 1.3388389348983765
+_______________
+torch.Size([864, 288]) 107.04833984375
+torch.Size([864]) 5.473992824554443
+torch.Size([288, 288]) 36.549072265625
+torch.Size([288]) 1.3211796283721924
+torch.Size([1152, 288]) 151.5022735595703
+torch.Size([1152]) 4.482944011688232
+torch.Size([288, 1152]) 133.53456115722656
+torch.Size([288]) 5.175024032592773
+torch.Size([288]) 14.88511848449707
+torch.Size([288]) 2.500258207321167
+torch.Size([288]) 12.567995071411133
+torch.Size([288]) 1.493872880935669
+_______________
+torch.Size([864, 288]) 99.50859069824219
+torch.Size([864]) 5.30255126953125
+torch.Size([288, 288]) 35.312435150146484
+torch.Size([288]) 1.2984760999679565
+torch.Size([1152, 288]) 158.86550903320312
+torch.Size([1152]) 3.839282512664795
+torch.Size([288, 1152]) 143.64759826660156
+torch.Size([288]) 5.63059663772583
+torch.Size([288]) 15.03744888305664
+torch.Size([288]) 2.148024082183838
+torch.Size([288]) 13.123699188232422
+torch.Size([288]) 1.4679679870605469
+_______________
+torch.Size([864, 288]) 103.11445617675781
+torch.Size([864]) 5.702276229858398
+torch.Size([288, 288]) 42.202999114990234
+torch.Size([288]) 1.5175021886825562
+torch.Size([1152, 288]) 160.89053344726562
+torch.Size([1152]) 3.760864734649658
+torch.Size([288, 1152]) 145.79519653320312
+torch.Size([288]) 5.292605400085449
+torch.Size([288]) 15.159329414367676
+torch.Size([288]) 2.0560390949249268
+torch.Size([288]) 12.915823936462402
+torch.Size([288]) 1.189662218093872
+_______________
+torch.Size([864, 288]) 104.14675903320312
+torch.Size([864]) 5.419774055480957
+torch.Size([288, 288]) 40.46991729736328
+torch.Size([288]) 1.4844223260879517
+torch.Size([1152, 288]) 161.15133666992188
+torch.Size([1152]) 3.3240268230438232
+torch.Size([288, 1152]) 147.26902770996094
+torch.Size([288]) 4.75941801071167
+torch.Size([288]) 15.263721466064453
+torch.Size([288]) 1.6179614067077637
+torch.Size([288]) 13.49406623840332
+torch.Size([288]) 1.4988627433776855
+_______________
+torch.Size([864, 288]) 106.72982788085938
+torch.Size([864]) 4.91557502746582
+torch.Size([288, 288]) 44.506202697753906
+torch.Size([288]) 1.830607295036316
+torch.Size([1152, 288]) 161.72720336914062
+torch.Size([1152]) 3.6643404960632324
+torch.Size([288, 1152]) 150.7676544189453
+torch.Size([288]) 4.299254894256592
+torch.Size([288]) 15.206929206848145
+torch.Size([288]) 1.5375381708145142
+torch.Size([288]) 13.739429473876953
+torch.Size([288]) 1.4595566987991333
+_______________
+torch.Size([864, 288]) 108.61578369140625
+torch.Size([864]) 4.95901346206665
+torch.Size([288, 288]) 45.50129318237305
+torch.Size([288]) 2.7885453701019287
+torch.Size([1152, 288]) 163.05702209472656
+torch.Size([1152]) 4.688652992248535
+torch.Size([288, 1152]) 151.25172424316406
+torch.Size([288]) 5.455284118652344
+torch.Size([288]) 15.583831787109375
+torch.Size([288]) 1.8758424520492554
+torch.Size([288]) 14.696086883544922
+torch.Size([288]) 1.2423824071884155
+_______________
+torch.Size([864, 288]) 98.34385681152344
+torch.Size([864]) 5.106161117553711
+torch.Size([288, 288]) 43.01152038574219
+torch.Size([288]) 1.4361345767974854
+torch.Size([1152, 288]) 161.6254425048828
+torch.Size([1152]) 4.345584392547607
+torch.Size([288, 1152]) 151.8678436279297
+torch.Size([288]) 4.543314456939697
+torch.Size([288]) 16.03221893310547
+torch.Size([288]) 1.2558181285858154
+torch.Size([288]) 15.524171829223633
+torch.Size([288]) 1.1801283359527588
+_______________
+torch.Size([864, 288]) 102.13448333740234
+torch.Size([864]) 5.124466896057129
+torch.Size([288, 288]) 43.86552047729492
+torch.Size([288]) 1.0030064582824707
+torch.Size([1152, 288]) 161.62374877929688
+torch.Size([1152]) 4.3180718421936035
+torch.Size([288, 1152]) 156.27003479003906
+torch.Size([288]) 3.204080581665039
+torch.Size([288]) 16.022655487060547
+torch.Size([288]) 0.925645649433136
+torch.Size([288]) 15.62285327911377
+torch.Size([288]) 1.0291986465454102
+_______________
+torch.Size([864, 288]) 116.65713500976562
+torch.Size([864]) 5.415152549743652
+torch.Size([288, 288]) 50.764705657958984
+torch.Size([288]) 2.597095251083374
+torch.Size([1152, 288]) 160.6712188720703
+torch.Size([1152]) 4.01455545425415
+torch.Size([288, 1152]) 155.7080078125
+torch.Size([288]) 2.5163769721984863
+torch.Size([288]) 15.83135986328125
+torch.Size([288]) 0.9130483269691467
+torch.Size([288]) 16.221654891967773
+torch.Size([288]) 1.0271967649459839
+_______________
+torch.Size([864, 288]) 108.26549530029297
+torch.Size([864]) 4.563307762145996
+torch.Size([288, 288]) 47.24616241455078
+torch.Size([288]) 1.2411528825759888
+torch.Size([1152, 288]) 160.34681701660156
+torch.Size([1152]) 3.8335890769958496
+torch.Size([288, 1152]) 158.5686798095703
+torch.Size([288]) 1.7210073471069336
+torch.Size([288]) 15.725605010986328
+torch.Size([288]) 0.784916341304779
+torch.Size([288]) 16.809432983398438
+torch.Size([288]) 1.0793180465698242
+_______________
+torch.Size([864, 288]) 105.863525390625
+torch.Size([864]) 5.023715972900391
+torch.Size([288, 288]) 39.95151901245117
+torch.Size([288]) 1.2639257907867432
+torch.Size([1152, 288]) 161.4968719482422
+torch.Size([1152]) 3.4546921253204346
+torch.Size([288, 1152]) 161.0417022705078
+torch.Size([288]) 1.960931658744812
+torch.Size([288]) 15.735854148864746
+torch.Size([288]) 0.7451971173286438
+torch.Size([288]) 16.358821868896484
+torch.Size([288]) 0.9852932095527649
+_______________
+torch.Size([864, 288]) 112.82762908935547
+torch.Size([864]) 4.891933917999268
+torch.Size([288, 288]) 43.96049118041992
+torch.Size([288]) 1.6320838928222656
+torch.Size([1152, 288]) 160.61097717285156
+torch.Size([1152]) 3.53645658493042
+torch.Size([288, 1152]) 162.2781219482422
+torch.Size([288]) 1.6500788927078247
+torch.Size([288]) 15.733799934387207
+torch.Size([288]) 0.7005358338356018
+torch.Size([288]) 16.772594451904297
+torch.Size([288]) 1.0375853776931763
+_______________
+torch.Size([864, 288]) 110.58418273925781
+torch.Size([864]) 4.780437469482422
+torch.Size([288, 288]) 42.92367935180664
+torch.Size([288]) 1.6273750066757202
+torch.Size([1152, 288]) 159.39801025390625
+torch.Size([1152]) 3.2945096492767334
+torch.Size([288, 1152]) 164.46603393554688
+torch.Size([288]) 1.519923210144043
+torch.Size([288]) 15.803556442260742
+torch.Size([288]) 0.64144366979599
+torch.Size([288]) 16.927160263061523
+torch.Size([288]) 1.226058840751648
+_______________
+torch.Size([864, 288]) 98.66728973388672
+torch.Size([864]) 5.255128383636475
+torch.Size([288, 288]) 45.489444732666016
+torch.Size([288]) 0.7210332751274109
+torch.Size([1152, 288]) 166.0872039794922
+torch.Size([1152]) 5.228443145751953
+torch.Size([288, 1152]) 168.43667602539062
+torch.Size([288]) 2.8755946159362793
+torch.Size([288]) 17.134111404418945
+torch.Size([288]) 1.2883572578430176
+torch.Size([288]) 17.55875587463379
+torch.Size([288]) 1.400570034980774
+_______________
+Epoch Number: 2 / 3
+Training
+Step 1141,Epoch 2: {'MLM_Loss': '2.693064', 'MLM_Accu': '0.521494', 'Overall_Accu': '0.886769'}
+Step 2283,Epoch 2: {'MLM_Loss': '2.686485', 'MLM_Accu': '0.522321', 'Overall_Accu': '0.887077'}
+Step 3425,Epoch 2: {'MLM_Loss': '2.678696', 'MLM_Accu': '0.523307', 'Overall_Accu': '0.887421'}
+Step 4567,Epoch 2: {'MLM_Loss': '2.670868', 'MLM_Accu': '0.524270', 'Overall_Accu': '0.887731'}
+Step 5709,Epoch 2: {'MLM_Loss': '2.663686', 'MLM_Accu': '0.525181', 'Overall_Accu': '0.887997'}
+Step 6851,Epoch 2: {'MLM_Loss': '2.657014', 'MLM_Accu': '0.525996', 'Overall_Accu': '0.888276'}
+Step 7993,Epoch 2: {'MLM_Loss': '2.650168', 'MLM_Accu': '0.526846', 'Overall_Accu': '0.888577'}
+Step 9135,Epoch 2: {'MLM_Loss': '2.643131', 'MLM_Accu': '0.527737', 'Overall_Accu': '0.888862'}
+Step 10277,Epoch 2: {'MLM_Loss': '2.636468', 'MLM_Accu': '0.528562', 'Overall_Accu': '0.889138'}
+Step 11419,Epoch 2: {'MLM_Loss': '2.629724', 'MLM_Accu': '0.529407', 'Overall_Accu': '0.889420'}
+Step 12561,Epoch 2: {'MLM_Loss': '2.622981', 'MLM_Accu': '0.530251', 'Overall_Accu': '0.889701'}
+Step 13703,Epoch 2: {'MLM_Loss': '2.616229', 'MLM_Accu': '0.531111', 'Overall_Accu': '0.889980'}
+Step 14845,Epoch 2: {'MLM_Loss': '2.609477', 'MLM_Accu': '0.531966', 'Overall_Accu': '0.890262'}
+Step 15987,Epoch 2: {'MLM_Loss': '2.603081', 'MLM_Accu': '0.532762', 'Overall_Accu': '0.890527'}
+Step 17129,Epoch 2: {'MLM_Loss': '2.596587', 'MLM_Accu': '0.533578', 'Overall_Accu': '0.890793'}
+Step 18271,Epoch 2: {'MLM_Loss': '2.590160', 'MLM_Accu': '0.534385', 'Overall_Accu': '0.891060'}
+Step 19413,Epoch 2: {'MLM_Loss': '2.583831', 'MLM_Accu': '0.535198', 'Overall_Accu': '0.891325'}
+Step 20555,Epoch 2: {'MLM_Loss': '2.577494', 'MLM_Accu': '0.536011', 'Overall_Accu': '0.891597'}
+Step 21697,Epoch 2: {'MLM_Loss': '2.571307', 'MLM_Accu': '0.536793', 'Overall_Accu': '0.891853'}
+Step 22839,Epoch 2: {'MLM_Loss': '2.565194', 'MLM_Accu': '0.537578', 'Overall_Accu': '0.892114'}
+Step 22842,Epoch 2: {'MLM_Loss': '2.565180', 'MLM_Accu': '0.537579', 'Overall_Accu': '0.892115'}
+Validation
+Step 284,Epoch 2: {'MLM_Loss': '2.344797', 'MLM_Accu': '0.567153', 'Overall_Accu': '0.902293'}
+Step 569,Epoch 2: {'MLM_Loss': '2.345638', 'MLM_Accu': '0.567107', 'Overall_Accu': '0.902245'}
+Step 854,Epoch 2: {'MLM_Loss': '2.345843', 'MLM_Accu': '0.567141', 'Overall_Accu': '0.902212'}
+Step 1139,Epoch 2: {'MLM_Loss': '2.347535', 'MLM_Accu': '0.566828', 'Overall_Accu': '0.902154'}
+Step 1424,Epoch 2: {'MLM_Loss': '2.348923', 'MLM_Accu': '0.566564', 'Overall_Accu': '0.902112'}
+Step 1709,Epoch 2: {'MLM_Loss': '2.349298', 'MLM_Accu': '0.566476', 'Overall_Accu': '0.902097'}
+Step 1994,Epoch 2: {'MLM_Loss': '2.348743', 'MLM_Accu': '0.566572', 'Overall_Accu': '0.902127'}
+Step 2279,Epoch 2: {'MLM_Loss': '2.348851', 'MLM_Accu': '0.566548', 'Overall_Accu': '0.902114'}
+Step 2564,Epoch 2: {'MLM_Loss': '2.348619', 'MLM_Accu': '0.566577', 'Overall_Accu': '0.902128'}
+Step 2849,Epoch 2: {'MLM_Loss': '2.348480', 'MLM_Accu': '0.566637', 'Overall_Accu': '0.902134'}
+Step 3134,Epoch 2: {'MLM_Loss': '2.348339', 'MLM_Accu': '0.566640', 'Overall_Accu': '0.902144'}
+Step 3419,Epoch 2: {'MLM_Loss': '2.348190', 'MLM_Accu': '0.566661', 'Overall_Accu': '0.902147'}
+Step 3704,Epoch 2: {'MLM_Loss': '2.348471', 'MLM_Accu': '0.566640', 'Overall_Accu': '0.902140'}
+Step 3989,Epoch 2: {'MLM_Loss': '2.348586', 'MLM_Accu': '0.566616', 'Overall_Accu': '0.902126'}
+Step 4274,Epoch 2: {'MLM_Loss': '2.348553', 'MLM_Accu': '0.566614', 'Overall_Accu': '0.902128'}
+Step 4559,Epoch 2: {'MLM_Loss': '2.348624', 'MLM_Accu': '0.566608', 'Overall_Accu': '0.902129'}
+Step 4844,Epoch 2: {'MLM_Loss': '2.348610', 'MLM_Accu': '0.566594', 'Overall_Accu': '0.902122'}
+Step 5129,Epoch 2: {'MLM_Loss': '2.348802', 'MLM_Accu': '0.566556', 'Overall_Accu': '0.902113'}
+Step 5414,Epoch 2: {'MLM_Loss': '2.348720', 'MLM_Accu': '0.566583', 'Overall_Accu': '0.902120'}
+Step 5699,Epoch 2: {'MLM_Loss': '2.348771', 'MLM_Accu': '0.566594', 'Overall_Accu': '0.902123'}
+Step 5710,Epoch 2: {'MLM_Loss': '2.348809', 'MLM_Accu': '0.566589', 'Overall_Accu': '0.902122'}
+torch.Size([864, 288]) 95.70301818847656
+torch.Size([864]) 6.999429225921631
+torch.Size([288, 288]) 23.626033782958984
+torch.Size([288]) 1.5709819793701172
+torch.Size([1152, 288]) 144.94053649902344
+torch.Size([1152]) 12.362913131713867
+torch.Size([288, 1152]) 127.83196258544922
+torch.Size([288]) 4.320646286010742
+torch.Size([288]) 14.78760051727295
+torch.Size([288]) 9.322994232177734
+torch.Size([288]) 10.284756660461426
+torch.Size([288]) 1.3888932466506958
+_______________
+torch.Size([864, 288]) 106.25764465332031
+torch.Size([864]) 6.303701400756836
+torch.Size([288, 288]) 25.684274673461914
+torch.Size([288]) 1.9025176763534546
+torch.Size([1152, 288]) 158.93209838867188
+torch.Size([1152]) 8.193658828735352
+torch.Size([288, 1152]) 121.7326889038086
+torch.Size([288]) 5.206979751586914
+torch.Size([288]) 14.291203498840332
+torch.Size([288]) 4.596007347106934
+torch.Size([288]) 9.4423246383667
+torch.Size([288]) 1.0534234046936035
+_______________
+torch.Size([864, 288]) 111.89432525634766
+torch.Size([864]) 6.384047031402588
+torch.Size([288, 288]) 33.22262191772461
+torch.Size([288]) 0.7656115293502808
+torch.Size([1152, 288]) 157.46568298339844
+torch.Size([1152]) 5.923253536224365
+torch.Size([288, 1152]) 125.98118591308594
+torch.Size([288]) 5.696892738342285
+torch.Size([288]) 13.471010208129883
+torch.Size([288]) 3.048776626586914
+torch.Size([288]) 10.468210220336914
+torch.Size([288]) 1.0388487577438354
+_______________
+torch.Size([864, 288]) 120.89342498779297
+torch.Size([864]) 5.469541549682617
+torch.Size([288, 288]) 32.32942581176758
+torch.Size([288]) 2.172537088394165
+torch.Size([1152, 288]) 158.01275634765625
+torch.Size([1152]) 4.728163242340088
+torch.Size([288, 1152]) 137.34756469726562
+torch.Size([288]) 5.468747615814209
+torch.Size([288]) 12.68624210357666
+torch.Size([288]) 2.2680888175964355
+torch.Size([288]) 11.025530815124512
+torch.Size([288]) 1.591389775276184
+_______________
+torch.Size([864, 288]) 118.63689422607422
+torch.Size([864]) 6.509854793548584
+torch.Size([288, 288]) 37.58999252319336
+torch.Size([288]) 1.563696265220642
+torch.Size([1152, 288]) 171.21160888671875
+torch.Size([1152]) 5.057418346405029
+torch.Size([288, 1152]) 146.2515869140625
+torch.Size([288]) 7.9278693199157715
+torch.Size([288]) 14.769535064697266
+torch.Size([288]) 3.768246650695801
+torch.Size([288]) 11.1249361038208
+torch.Size([288]) 1.8944478034973145
+_______________
+torch.Size([864, 288]) 110.07571411132812
+torch.Size([864]) 6.536984920501709
+torch.Size([288, 288]) 36.90183639526367
+torch.Size([288]) 1.3973191976547241
+torch.Size([1152, 288]) 180.139404296875
+torch.Size([1152]) 4.297523021697998
+torch.Size([288, 1152]) 159.18798828125
+torch.Size([288]) 8.846384048461914
+torch.Size([288]) 14.807961463928223
+torch.Size([288]) 3.1862683296203613
+torch.Size([288]) 11.769865989685059
+torch.Size([288]) 1.4121242761611938
+_______________
+torch.Size([864, 288]) 114.26847839355469
+torch.Size([864]) 6.701806545257568
+torch.Size([288, 288]) 44.798927307128906
+torch.Size([288]) 1.5971331596374512
+torch.Size([1152, 288]) 181.79644775390625
+torch.Size([1152]) 4.0466461181640625
+torch.Size([288, 1152]) 161.0253143310547
+torch.Size([288]) 8.44079303741455
+torch.Size([288]) 14.800066947937012
+torch.Size([288]) 2.96958065032959
+torch.Size([288]) 11.559754371643066
+torch.Size([288]) 1.4478646516799927
+_______________
+torch.Size([864, 288]) 115.39643859863281
+torch.Size([864]) 6.4608635902404785
+torch.Size([288, 288]) 42.103981018066406
+torch.Size([288]) 1.6386915445327759
+torch.Size([1152, 288]) 181.5154266357422
+torch.Size([1152]) 3.4377496242523193
+torch.Size([288, 1152]) 161.60040283203125
+torch.Size([288]) 8.374723434448242
+torch.Size([288]) 14.720417976379395
+torch.Size([288]) 2.4530980587005615
+torch.Size([288]) 12.222115516662598
+torch.Size([288]) 1.916701316833496
+_______________
+torch.Size([864, 288]) 119.37738037109375
+torch.Size([864]) 5.703548908233643
+torch.Size([288, 288]) 46.38825988769531
+torch.Size([288]) 2.3912220001220703
+torch.Size([1152, 288]) 180.51797485351562
+torch.Size([1152]) 3.7398998737335205
+torch.Size([288, 1152]) 164.1038055419922
+torch.Size([288]) 7.534485340118408
+torch.Size([288]) 14.550880432128906
+torch.Size([288]) 2.152738332748413
+torch.Size([288]) 12.655909538269043
+torch.Size([288]) 1.7126866579055786
+_______________
+torch.Size([864, 288]) 121.30423736572266
+torch.Size([864]) 6.009121417999268
+torch.Size([288, 288]) 46.70660400390625
+torch.Size([288]) 3.673042058944702
+torch.Size([1152, 288]) 184.13278198242188
+torch.Size([1152]) 5.0149970054626465
+torch.Size([288, 1152]) 165.46499633789062
+torch.Size([288]) 9.436163902282715
+torch.Size([288]) 15.215875625610352
+torch.Size([288]) 2.8872997760772705
+torch.Size([288]) 13.601910591125488
+torch.Size([288]) 1.4766417741775513
+_______________
+torch.Size([864, 288]) 110.29618835449219
+torch.Size([864]) 5.750758171081543
+torch.Size([288, 288]) 45.17049026489258
+torch.Size([288]) 2.173433542251587
+torch.Size([1152, 288]) 179.89248657226562
+torch.Size([1152]) 4.464194297790527
+torch.Size([288, 1152]) 165.2859649658203
+torch.Size([288]) 7.621551036834717
+torch.Size([288]) 15.60564136505127
+torch.Size([288]) 1.7784740924835205
+torch.Size([288]) 14.893159866333008
+torch.Size([288]) 1.191497802734375
+_______________
+torch.Size([864, 288]) 115.30302429199219
+torch.Size([864]) 5.779265403747559
+torch.Size([288, 288]) 46.01453399658203
+torch.Size([288]) 1.3187581300735474
+torch.Size([1152, 288]) 178.48912048339844
+torch.Size([1152]) 4.243581771850586
+torch.Size([288, 1152]) 171.11302185058594
+torch.Size([288]) 5.740688800811768
+torch.Size([288]) 15.280336380004883
+torch.Size([288]) 1.2261487245559692
+torch.Size([288]) 14.944719314575195
+torch.Size([288]) 1.0640122890472412
+_______________
+torch.Size([864, 288]) 131.35572814941406
+torch.Size([864]) 6.305039405822754
+torch.Size([288, 288]) 53.056148529052734
+torch.Size([288]) 3.3934669494628906
+torch.Size([1152, 288]) 176.239990234375
+torch.Size([1152]) 3.823998212814331
+torch.Size([288, 1152]) 170.52069091796875
+torch.Size([288]) 3.4586446285247803
+torch.Size([288]) 14.965067863464355
+torch.Size([288]) 1.1400561332702637
+torch.Size([288]) 15.851936340332031
+torch.Size([288]) 1.0963950157165527
+_______________
+torch.Size([864, 288]) 123.37570190429688
+torch.Size([864]) 5.530214309692383
+torch.Size([288, 288]) 49.08087921142578
+torch.Size([288]) 1.7261571884155273
+torch.Size([1152, 288]) 174.8798065185547
+torch.Size([1152]) 3.6546640396118164
+torch.Size([288, 1152]) 174.2683563232422
+torch.Size([288]) 2.1882967948913574
+torch.Size([288]) 14.620560646057129
+torch.Size([288]) 0.8979260325431824
+torch.Size([288]) 16.76026153564453
+torch.Size([288]) 1.1925265789031982
+_______________
+torch.Size([864, 288]) 122.00983428955078
+torch.Size([864]) 6.060818672180176
+torch.Size([288, 288]) 40.60226821899414
+torch.Size([288]) 1.7485827207565308
+torch.Size([1152, 288]) 176.20924377441406
+torch.Size([1152]) 3.4026784896850586
+torch.Size([288, 1152]) 176.79409790039062
+torch.Size([288]) 3.4039299488067627
+torch.Size([288]) 14.694197654724121
+torch.Size([288]) 0.8547951579093933
+torch.Size([288]) 16.198684692382812
+torch.Size([288]) 1.0573703050613403
+_______________
+torch.Size([864, 288]) 129.36341857910156
+torch.Size([864]) 5.722318172454834
+torch.Size([288, 288]) 44.40351104736328
+torch.Size([288]) 2.4188320636749268
+torch.Size([1152, 288]) 175.10983276367188
+torch.Size([1152]) 3.525883197784424
+torch.Size([288, 1152]) 177.97256469726562
+torch.Size([288]) 2.6791112422943115
+torch.Size([288]) 14.623029708862305
+torch.Size([288]) 0.8204994797706604
+torch.Size([288]) 16.774477005004883
+torch.Size([288]) 1.1584652662277222
+_______________
+torch.Size([864, 288]) 128.66864013671875
+torch.Size([864]) 5.614448547363281
+torch.Size([288, 288]) 43.16343307495117
+torch.Size([288]) 3.094308614730835
+torch.Size([1152, 288]) 173.95773315429688
+torch.Size([1152]) 3.3948214054107666
+torch.Size([288, 1152]) 179.4066162109375
+torch.Size([288]) 2.45989727973938
+torch.Size([288]) 14.744744300842285
+torch.Size([288]) 0.8484312295913696
+torch.Size([288]) 16.98398780822754
+torch.Size([288]) 1.2800898551940918
+_______________
+torch.Size([864, 288]) 113.34136199951172
+torch.Size([864]) 6.748911380767822
+torch.Size([288, 288]) 51.38299560546875
+torch.Size([288]) 0.7273231744766235
+torch.Size([1152, 288]) 186.9342041015625
+torch.Size([1152]) 6.936612129211426
+torch.Size([288, 1152]) 183.29942321777344
+torch.Size([288]) 4.584589958190918
+torch.Size([288]) 17.64739227294922
+torch.Size([288]) 2.2775611877441406
+torch.Size([288]) 17.96828269958496
+torch.Size([288]) 1.8666791915893555
+_______________
+Epoch Number: 3 / 3
+Training
+Step 1141,Epoch 3: {'MLM_Loss': '2.434807', 'MLM_Accu': '0.554118', 'Overall_Accu': '0.897593'}
+Step 2283,Epoch 3: {'MLM_Loss': '2.429861', 'MLM_Accu': '0.554744', 'Overall_Accu': '0.897807'}
+Step 3425,Epoch 3: {'MLM_Loss': '2.425538', 'MLM_Accu': '0.555296', 'Overall_Accu': '0.897960'}
+Step 4567,Epoch 3: {'MLM_Loss': '2.421064', 'MLM_Accu': '0.555900', 'Overall_Accu': '0.898153'}
+Step 5709,Epoch 3: {'MLM_Loss': '2.417209', 'MLM_Accu': '0.556409', 'Overall_Accu': '0.898322'}
+Step 6851,Epoch 3: {'MLM_Loss': '2.412612', 'MLM_Accu': '0.557041', 'Overall_Accu': '0.898519'}
+Step 7993,Epoch 3: {'MLM_Loss': '2.408868', 'MLM_Accu': '0.557553', 'Overall_Accu': '0.898697'}
+Step 9135,Epoch 3: {'MLM_Loss': '2.404946', 'MLM_Accu': '0.558078', 'Overall_Accu': '0.898861'}
+Step 10277,Epoch 3: {'MLM_Loss': '2.401262', 'MLM_Accu': '0.558592', 'Overall_Accu': '0.899031'}
+Step 11419,Epoch 3: {'MLM_Loss': '2.397539', 'MLM_Accu': '0.559101', 'Overall_Accu': '0.899205'}
+Step 12561,Epoch 3: {'MLM_Loss': '2.393867', 'MLM_Accu': '0.559602', 'Overall_Accu': '0.899360'}
+Step 13703,Epoch 3: {'MLM_Loss': '2.390584', 'MLM_Accu': '0.560042', 'Overall_Accu': '0.899496'}
+Step 14845,Epoch 3: {'MLM_Loss': '2.387586', 'MLM_Accu': '0.560451', 'Overall_Accu': '0.899623'}
+Step 15987,Epoch 3: {'MLM_Loss': '2.384618', 'MLM_Accu': '0.560854', 'Overall_Accu': '0.899748'}
+Step 17129,Epoch 3: {'MLM_Loss': '2.381898', 'MLM_Accu': '0.561222', 'Overall_Accu': '0.899864'}
+Step 18271,Epoch 3: {'MLM_Loss': '2.379228', 'MLM_Accu': '0.561569', 'Overall_Accu': '0.899972'}
+Step 19413,Epoch 3: {'MLM_Loss': '2.376686', 'MLM_Accu': '0.561903', 'Overall_Accu': '0.900077'}
+Step 20555,Epoch 3: {'MLM_Loss': '2.374478', 'MLM_Accu': '0.562188', 'Overall_Accu': '0.900174'}
+Step 21697,Epoch 3: {'MLM_Loss': '2.372413', 'MLM_Accu': '0.562467', 'Overall_Accu': '0.900259'}
+Step 22839,Epoch 3: {'MLM_Loss': '2.370423', 'MLM_Accu': '0.562736', 'Overall_Accu': '0.900346'}
+Step 22842,Epoch 3: {'MLM_Loss': '2.370423', 'MLM_Accu': '0.562736', 'Overall_Accu': '0.900347'}
+Validation
+Step 284,Epoch 3: {'MLM_Loss': '2.242266', 'MLM_Accu': '0.581204', 'Overall_Accu': '0.906009'}
+Step 569,Epoch 3: {'MLM_Loss': '2.243224', 'MLM_Accu': '0.581081', 'Overall_Accu': '0.905996'}
+Step 854,Epoch 3: {'MLM_Loss': '2.242646', 'MLM_Accu': '0.581123', 'Overall_Accu': '0.905991'}
+Step 1139,Epoch 3: {'MLM_Loss': '2.243072', 'MLM_Accu': '0.581024', 'Overall_Accu': '0.905980'}
+Step 1424,Epoch 3: {'MLM_Loss': '2.243661', 'MLM_Accu': '0.580904', 'Overall_Accu': '0.905938'}
+Step 1709,Epoch 3: {'MLM_Loss': '2.244877', 'MLM_Accu': '0.580748', 'Overall_Accu': '0.905898'}
+Step 1994,Epoch 3: {'MLM_Loss': '2.244359', 'MLM_Accu': '0.580814', 'Overall_Accu': '0.905915'}
+Step 2279,Epoch 3: {'MLM_Loss': '2.244562', 'MLM_Accu': '0.580781', 'Overall_Accu': '0.905919'}
+Step 2564,Epoch 3: {'MLM_Loss': '2.244373', 'MLM_Accu': '0.580794', 'Overall_Accu': '0.905919'}
+Step 2849,Epoch 3: {'MLM_Loss': '2.244466', 'MLM_Accu': '0.580818', 'Overall_Accu': '0.905926'}
+Step 3134,Epoch 3: {'MLM_Loss': '2.244614', 'MLM_Accu': '0.580778', 'Overall_Accu': '0.905923'}
+Step 3419,Epoch 3: {'MLM_Loss': '2.244653', 'MLM_Accu': '0.580783', 'Overall_Accu': '0.905926'}
+Step 3704,Epoch 3: {'MLM_Loss': '2.244922', 'MLM_Accu': '0.580770', 'Overall_Accu': '0.905929'}
+Step 3989,Epoch 3: {'MLM_Loss': '2.244856', 'MLM_Accu': '0.580795', 'Overall_Accu': '0.905934'}
+Step 4274,Epoch 3: {'MLM_Loss': '2.244796', 'MLM_Accu': '0.580781', 'Overall_Accu': '0.905925'}
+Step 4559,Epoch 3: {'MLM_Loss': '2.244852', 'MLM_Accu': '0.580771', 'Overall_Accu': '0.905921'}
+Step 4844,Epoch 3: {'MLM_Loss': '2.245042', 'MLM_Accu': '0.580741', 'Overall_Accu': '0.905915'}
+Step 5129,Epoch 3: {'MLM_Loss': '2.245145', 'MLM_Accu': '0.580726', 'Overall_Accu': '0.905914'}
+Step 5414,Epoch 3: {'MLM_Loss': '2.245107', 'MLM_Accu': '0.580737', 'Overall_Accu': '0.905911'}
+Step 5699,Epoch 3: {'MLM_Loss': '2.245075', 'MLM_Accu': '0.580739', 'Overall_Accu': '0.905911'}
+Step 5710,Epoch 3: {'MLM_Loss': '2.245143', 'MLM_Accu': '0.580732', 'Overall_Accu': '0.905910'}
+torch.Size([864, 288]) 96.58578491210938
+torch.Size([864]) 7.080622673034668
+torch.Size([288, 288]) 23.357940673828125
+torch.Size([288]) 1.6004903316497803
+torch.Size([1152, 288]) 145.8113555908203
+torch.Size([1152]) 12.29311466217041
+torch.Size([288, 1152]) 129.03744506835938
+torch.Size([288]) 4.369047164916992
+torch.Size([288]) 14.794363975524902
+torch.Size([288]) 9.392273902893066
+torch.Size([288]) 10.190461158752441
+torch.Size([288]) 1.3917478322982788
+_______________
+torch.Size([864, 288]) 106.28898620605469
+torch.Size([864]) 6.387474060058594
+torch.Size([288, 288]) 25.362552642822266
+torch.Size([288]) 1.9277958869934082
+torch.Size([1152, 288]) 159.64743041992188
+torch.Size([1152]) 8.150458335876465
+torch.Size([288, 1152]) 121.81503295898438
+torch.Size([288]) 5.461488723754883
+torch.Size([288]) 14.264150619506836
+torch.Size([288]) 4.6873626708984375
+torch.Size([288]) 9.348954200744629
+torch.Size([288]) 1.045494794845581
+_______________
+torch.Size([864, 288]) 112.24937438964844
+torch.Size([864]) 6.510209083557129
+torch.Size([288, 288]) 32.88827896118164
+torch.Size([288]) 0.8395638465881348
+torch.Size([1152, 288]) 157.77772521972656
+torch.Size([1152]) 5.9066996574401855
+torch.Size([288, 1152]) 125.83643341064453
+torch.Size([288]) 6.038022041320801
+torch.Size([288]) 13.357499122619629
+torch.Size([288]) 3.1322224140167236
+torch.Size([288]) 10.375163078308105
+torch.Size([288]) 1.0419843196868896
+_______________
+torch.Size([864, 288]) 121.22607421875
+torch.Size([864]) 5.485228061676025
+torch.Size([288, 288]) 32.138641357421875
+torch.Size([288]) 2.1921987533569336
+torch.Size([1152, 288]) 157.88072204589844
+torch.Size([1152]) 4.674551486968994
+torch.Size([288, 1152]) 137.28614807128906
+torch.Size([288]) 5.793252468109131
+torch.Size([288]) 12.489344596862793
+torch.Size([288]) 2.2491180896759033
+torch.Size([288]) 10.96900463104248
+torch.Size([288]) 1.6108570098876953
+_______________
+torch.Size([864, 288]) 118.93401336669922
+torch.Size([864]) 6.6105217933654785
+torch.Size([288, 288]) 37.226356506347656
+torch.Size([288]) 1.6705178022384644
+torch.Size([1152, 288]) 171.59854125976562
+torch.Size([1152]) 5.065895080566406
+torch.Size([288, 1152]) 145.88865661621094
+torch.Size([288]) 8.368563652038574
+torch.Size([288]) 14.779898643493652
+torch.Size([288]) 3.907702684402466
+torch.Size([288]) 10.994475364685059
+torch.Size([288]) 1.9221460819244385
+_______________
+torch.Size([864, 288]) 110.36626434326172
+torch.Size([864]) 6.566875457763672
+torch.Size([288, 288]) 36.942691802978516
+torch.Size([288]) 1.5135021209716797
+torch.Size([1152, 288]) 180.83155822753906
+torch.Size([1152]) 4.29538106918335
+torch.Size([288, 1152]) 159.51416015625
+torch.Size([288]) 9.261878967285156
+torch.Size([288]) 14.793102264404297
+torch.Size([288]) 3.304856061935425
+torch.Size([288]) 11.6451416015625
+torch.Size([288]) 1.4013755321502686
+_______________
+torch.Size([864, 288]) 114.46626281738281
+torch.Size([864]) 6.718825340270996
+torch.Size([288, 288]) 44.74569320678711
+torch.Size([288]) 1.6478707790374756
+torch.Size([1152, 288]) 182.40728759765625
+torch.Size([1152]) 4.035121917724609
+torch.Size([288, 1152]) 161.22422790527344
+torch.Size([288]) 8.910684585571289
+torch.Size([288]) 14.770323753356934
+torch.Size([288]) 3.0775229930877686
+torch.Size([288]) 11.448626518249512
+torch.Size([288]) 1.461843729019165
+_______________
+torch.Size([864, 288]) 115.70752716064453
+torch.Size([864]) 6.444741725921631
+torch.Size([288, 288]) 42.08775329589844
+torch.Size([288]) 1.7270386219024658
+torch.Size([1152, 288]) 182.01914978027344
+torch.Size([1152]) 3.4063594341278076
+torch.Size([288, 1152]) 161.7928466796875
+torch.Size([288]) 9.081204414367676
+torch.Size([288]) 14.647786140441895
+torch.Size([288]) 2.5268747806549072
+torch.Size([288]) 12.126169204711914
+torch.Size([288]) 1.937565803527832
+_______________
+torch.Size([864, 288]) 119.86556243896484
+torch.Size([864]) 5.7154364585876465
+torch.Size([288, 288]) 46.17432403564453
+torch.Size([288]) 2.542189836502075
+torch.Size([1152, 288]) 180.72540283203125
+torch.Size([1152]) 3.6966497898101807
+torch.Size([288, 1152]) 164.13101196289062
+torch.Size([288]) 8.133916854858398
+torch.Size([288]) 14.447357177734375
+torch.Size([288]) 2.1780428886413574
+torch.Size([288]) 12.596152305603027
+torch.Size([288]) 1.7387913465499878
+_______________
+torch.Size([864, 288]) 121.63407135009766
+torch.Size([864]) 6.075751781463623
+torch.Size([288, 288]) 46.04248046875
+torch.Size([288]) 3.795454263687134
+torch.Size([1152, 288]) 184.76034545898438
+torch.Size([1152]) 4.9732160568237305
+torch.Size([288, 1152]) 165.4477996826172
+torch.Size([288]) 10.226367950439453
+torch.Size([288]) 15.178991317749023
+torch.Size([288]) 3.0015556812286377
+torch.Size([288]) 13.485345840454102
+torch.Size([288]) 1.4892146587371826
+_______________
+torch.Size([864, 288]) 110.70442199707031
+torch.Size([864]) 5.718201160430908
+torch.Size([288, 288]) 45.00160598754883
+torch.Size([288]) 2.342090129852295
+torch.Size([1152, 288]) 179.94046020507812
+torch.Size([1152]) 4.386349678039551
+torch.Size([288, 1152]) 165.18907165527344
+torch.Size([288]) 8.171499252319336
+torch.Size([288]) 15.515555381774902
+torch.Size([288]) 1.8046149015426636
+torch.Size([288]) 14.859317779541016
+torch.Size([288]) 1.19270920753479
+_______________
+torch.Size([864, 288]) 116.30746459960938
+torch.Size([864]) 5.737015247344971
+torch.Size([288, 288]) 45.816200256347656
+torch.Size([288]) 1.456714391708374
+torch.Size([1152, 288]) 178.25904846191406
+torch.Size([1152]) 4.123847484588623
+torch.Size([288, 1152]) 171.5055694580078
+torch.Size([288]) 5.9737653732299805
+torch.Size([288]) 15.118009567260742
+torch.Size([288]) 1.2065892219543457
+torch.Size([288]) 14.93505859375
+torch.Size([288]) 1.0607835054397583
+_______________
+torch.Size([864, 288]) 132.38201904296875
+torch.Size([864]) 6.336101055145264
+torch.Size([288, 288]) 52.97163391113281
+torch.Size([288]) 3.46797513961792
+torch.Size([1152, 288]) 175.89222717285156
+torch.Size([1152]) 3.700235366821289
+torch.Size([288, 1152]) 171.02685546875
+torch.Size([288]) 3.144714117050171
+torch.Size([288]) 14.79179859161377
+torch.Size([288]) 1.116310477256775
+torch.Size([288]) 15.851655960083008
+torch.Size([288]) 1.1090283393859863
+_______________
+torch.Size([864, 288]) 124.59123992919922
+torch.Size([864]) 5.544366836547852
+torch.Size([288, 288]) 48.750606536865234
+torch.Size([288]) 1.7856073379516602
+torch.Size([1152, 288]) 175.0761260986328
+torch.Size([1152]) 3.5554981231689453
+torch.Size([288, 1152]) 175.32366943359375
+torch.Size([288]) 2.6067721843719482
+torch.Size([288]) 14.448904991149902
+torch.Size([288]) 0.8876542448997498
+torch.Size([288]) 16.786497116088867
+torch.Size([288]) 1.2178337574005127
+_______________
+torch.Size([864, 288]) 123.94207000732422
+torch.Size([864]) 6.087972164154053
+torch.Size([288, 288]) 40.548301696777344
+torch.Size([288]) 1.7452012300491333
+torch.Size([1152, 288]) 176.6984100341797
+torch.Size([1152]) 3.34232759475708
+torch.Size([288, 1152]) 178.19813537597656
+torch.Size([288]) 3.9412102699279785
+torch.Size([288]) 14.542353630065918
+torch.Size([288]) 0.8559393286705017
+torch.Size([288]) 16.211349487304688
+torch.Size([288]) 1.0847961902618408
+_______________
+torch.Size([864, 288]) 130.57650756835938
+torch.Size([864]) 5.74552583694458
+torch.Size([288, 288]) 43.920536041259766
+torch.Size([288]) 2.5359201431274414
+torch.Size([1152, 288]) 175.7503662109375
+torch.Size([1152]) 3.4482104778289795
+torch.Size([288, 1152]) 179.53392028808594
+torch.Size([288]) 3.0953636169433594
+torch.Size([288]) 14.45783805847168
+torch.Size([288]) 0.8293551802635193
+torch.Size([288]) 16.772314071655273
+torch.Size([288]) 1.19558584690094
+_______________
+torch.Size([864, 288]) 129.98240661621094
+torch.Size([864]) 5.573486804962158
+torch.Size([288, 288]) 42.64021301269531
+torch.Size([288]) 3.145308017730713
+torch.Size([1152, 288]) 174.67462158203125
+torch.Size([1152]) 3.3484833240509033
+torch.Size([288, 1152]) 181.02041625976562
+torch.Size([288]) 2.84346604347229
+torch.Size([288]) 14.592767715454102
+torch.Size([288]) 0.8718990087509155
+torch.Size([288]) 16.979228973388672
+torch.Size([288]) 1.280033826828003
+_______________
+torch.Size([864, 288]) 113.95403289794922
+torch.Size([864]) 6.859655857086182
+torch.Size([288, 288]) 51.30909729003906
+torch.Size([288]) 0.7385258674621582
+torch.Size([1152, 288]) 187.38320922851562
+torch.Size([1152]) 7.016281604766846
+torch.Size([288, 1152]) 183.0709228515625
+torch.Size([288]) 4.830745697021484
+torch.Size([288]) 17.704431533813477
+torch.Size([288]) 2.455291748046875
+torch.Size([288]) 17.991228103637695
+torch.Size([288]) 1.9421613216400146
+_______________
+
+
+
+Train Accuracy and Losses
+{'MLM_Loss': 3.2161863119262066, 'MLM_Accu': 0.46946393064239433, 'Overall_Accu': 0.8649218173029952}
+{'MLM_Loss': 2.565180410860992, 'MLM_Accu': 0.5375791766287258, 'Overall_Accu': 0.8921149354841451}
+{'MLM_Loss': 2.3704230287720955, 'MLM_Accu': 0.5627364686411844, 'Overall_Accu': 0.9003466909389818}
+
+Test Accuracy and Losses
+{'MLM_Loss': 2.6052963648926197, 'MLM_Accu': 0.5335401129104758, 'Overall_Accu': 0.8917431421297441}
+{'MLM_Loss': 2.3488085466975064, 'MLM_Accu': 0.5665893935318097, 'Overall_Accu': 0.9021218659539204}
+{'MLM_Loss': 2.2451431355069773, 'MLM_Accu': 0.5807317252377034, 'Overall_Accu': 0.9059097304420992}
+
+
+
+Steps Acuracy Logs:
+(1142, 1, {'MLM_Loss': 6.495212104399862, 'MLM_Accu': 0.2094580049402592, 'Overall_Accu': 0.6692320125766444})
+(2284, 1, {'MLM_Loss': 4.204542675703071, 'MLM_Accu': 0.36997567693949035, 'Overall_Accu': 0.8437837954160404})
+(3426, 1, {'MLM_Loss': 3.66273396946296, 'MLM_Accu': 0.4189043790362951, 'Overall_Accu': 0.8569538480554881})
+(4568, 1, {'MLM_Loss': 3.4199976023358154, 'MLM_Accu': 0.4425367716628081, 'Overall_Accu': 0.8634953098518406})
+(5710, 1, {'MLM_Loss': 3.2725152196901717, 'MLM_Accu': 0.45734563723024024, 'Overall_Accu': 0.867421337946499})
+(6852, 1, {'MLM_Loss': 3.1700827096263824, 'MLM_Accu': 0.46775229042966815, 'Overall_Accu': 0.8704570616920023})
+(7994, 1, {'MLM_Loss': 3.0961771460214265, 'MLM_Accu': 0.4756755963254935, 'Overall_Accu': 0.8727780718310701})
+(9136, 1, {'MLM_Loss': 3.0331934884634233, 'MLM_Accu': 0.4823859152881565, 'Overall_Accu': 0.8745846768185478})
+(10278, 1, {'MLM_Loss': 2.984510164962341, 'MLM_Accu': 0.4880406328341617, 'Overall_Accu': 0.8762386395300631})
+(11420, 1, {'MLM_Loss': 2.948242131757653, 'MLM_Accu': 0.49184247501677264, 'Overall_Accu': 0.877522480675719})
+(12562, 1, {'MLM_Loss': 2.9102573666180076, 'MLM_Accu': 0.49620254880597003, 'Overall_Accu': 0.8786681523569411})
+(13704, 1, {'MLM_Loss': 2.8830736917288626, 'MLM_Accu': 0.49927106849366437, 'Overall_Accu': 0.879784683369087})
+(14846, 1, {'MLM_Loss': 2.855527974678213, 'MLM_Accu': 0.5024819509525851, 'Overall_Accu': 0.8807542716037162})
+(15988, 1, {'MLM_Loss': 2.830884237840589, 'MLM_Accu': 0.5052510349898748, 'Overall_Accu': 0.8815413206137208})
+(17130, 1, {'MLM_Loss': 2.80675943929137, 'MLM_Accu': 0.5081079893740621, 'Overall_Accu': 0.8823660994682514})
+(18272, 1, {'MLM_Loss': 2.7869330838766855, 'MLM_Accu': 0.5104824986745915, 'Overall_Accu': 0.8831431916841548})
+(19414, 1, {'MLM_Loss': 2.769985365575339, 'MLM_Accu': 0.512402153996369, 'Overall_Accu': 0.8838535418339594})
+(20556, 1, {'MLM_Loss': 2.747910886846263, 'MLM_Accu': 0.5149894758354344, 'Overall_Accu': 0.8846035496887935})
+(21698, 1, {'MLM_Loss': 2.7313737712683066, 'MLM_Accu': 0.5170964625274237, 'Overall_Accu': 0.8852749568150883})
+(22840, 1, {'MLM_Loss': 2.7150883912622614, 'MLM_Accu': 0.5189476916387077, 'Overall_Accu': 0.885919534335412})
+(22843, 1, {'MLM_Loss': 2.730766693751017, 'MLM_Accu': 0.5183254877726237, 'Overall_Accu': 0.887689451376597})
+(1142, 2, {'MLM_Loss': 2.693063502345108, 'MLM_Accu': 0.5214935247827118, 'Overall_Accu': 0.8867685308911553})
+(2284, 2, {'MLM_Loss': 2.68648547341235, 'MLM_Accu': 0.522321184702387, 'Overall_Accu': 0.8870774021342842})
+(3426, 2, {'MLM_Loss': 2.6786962309150897, 'MLM_Accu': 0.5233072415820628, 'Overall_Accu': 0.8874212164351346})
+(4568, 2, {'MLM_Loss': 2.6708680611567, 'MLM_Accu': 0.5242703836509094, 'Overall_Accu': 0.8877305380752126})
+(5710, 2, {'MLM_Loss': 2.6636860450804747, 'MLM_Accu': 0.5251814076654114, 'Overall_Accu': 0.8879968796114582})
+(6852, 2, {'MLM_Loss': 2.6570137468820643, 'MLM_Accu': 0.5259963750961009, 'Overall_Accu': 0.8882759673356734})
+(7994, 2, {'MLM_Loss': 2.6501678061956477, 'MLM_Accu': 0.526845709656308, 'Overall_Accu': 0.888577206509991})
+(9136, 2, {'MLM_Loss': 2.6431307602680243, 'MLM_Accu': 0.5277369654690105, 'Overall_Accu': 0.888861872790782})
+(10278, 2, {'MLM_Loss': 2.636467551600503, 'MLM_Accu': 0.5285615048466042, 'Overall_Accu': 0.8891376183118352})
+(11420, 2, {'MLM_Loss': 2.6297236382021794, 'MLM_Accu': 0.5294068498077005, 'Overall_Accu': 0.8894195371354732})
+(12562, 2, {'MLM_Loss': 2.6229814153779687, 'MLM_Accu': 0.5302506150988293, 'Overall_Accu': 0.8897007200875833})
+(13704, 2, {'MLM_Loss': 2.616229338703001, 'MLM_Accu': 0.531111034471707, 'Overall_Accu': 0.8899800334662911})
+(14846, 2, {'MLM_Loss': 2.6094774829238063, 'MLM_Accu': 0.5319656911450988, 'Overall_Accu': 0.8902616407789984})
+(15988, 2, {'MLM_Loss': 2.6030812910833694, 'MLM_Accu': 0.532761916712071, 'Overall_Accu': 0.8905268499321539})
+(17130, 2, {'MLM_Loss': 2.5965873108645035, 'MLM_Accu': 0.5335778723734544, 'Overall_Accu': 0.8907929462225753})
+(18272, 2, {'MLM_Loss': 2.59015998002892, 'MLM_Accu': 0.534384555827612, 'Overall_Accu': 0.8910599728938565})
+(19414, 2, {'MLM_Loss': 2.5838305599303637, 'MLM_Accu': 0.5351977121072268, 'Overall_Accu': 0.8913254951600528})
+(20556, 2, {'MLM_Loss': 2.577493950536127, 'MLM_Accu': 0.5360105898790166, 'Overall_Accu': 0.8915967820108929})
+(21698, 2, {'MLM_Loss': 2.5713071596326977, 'MLM_Accu': 0.5367934110747195, 'Overall_Accu': 0.891852968169725})
+(22840, 2, {'MLM_Loss': 2.5651941044526883, 'MLM_Accu': 0.5375776239431008, 'Overall_Accu': 0.8921143227251925})
+(22843, 2, {'MLM_Loss': 2.4609265327477865, 'MLM_Accu': 0.5494002898534139, 'Overall_Accu': 0.8967800736427307})
+(1142, 3, {'MLM_Loss': 2.434807167370556, 'MLM_Accu': 0.5541182463098113, 'Overall_Accu': 0.8975932713982936})
+(2284, 3, {'MLM_Loss': 2.4298607865690993, 'MLM_Accu': 0.5547442398639147, 'Overall_Accu': 0.8978069579121111})
+(3426, 3, {'MLM_Loss': 2.4255377178782247, 'MLM_Accu': 0.5552963721111921, 'Overall_Accu': 0.8979602192169174})
+(4568, 3, {'MLM_Loss': 2.4210641757828153, 'MLM_Accu': 0.5559000246579097, 'Overall_Accu': 0.89815293960991})
+(5710, 3, {'MLM_Loss': 2.4172085248442756, 'MLM_Accu': 0.5564091946844874, 'Overall_Accu': 0.8983223359033654})
+(6852, 3, {'MLM_Loss': 2.4126120229875294, 'MLM_Accu': 0.5570413304119862, 'Overall_Accu': 0.8985193610817669})
+(7994, 3, {'MLM_Loss': 2.408867817477403, 'MLM_Accu': 0.557553285601916, 'Overall_Accu': 0.8986971954390326})
+(9136, 3, {'MLM_Loss': 2.4049455896933365, 'MLM_Accu': 0.5580782070299267, 'Overall_Accu': 0.8988610700412207})
+(10278, 3, {'MLM_Loss': 2.401262076593704, 'MLM_Accu': 0.5585920444361128, 'Overall_Accu': 0.8990310090053039})
+(11420, 3, {'MLM_Loss': 2.3975391138873574, 'MLM_Accu': 0.5591006027837979, 'Overall_Accu': 0.8992046870147706})
+(12562, 3, {'MLM_Loss': 2.393867012023789, 'MLM_Accu': 0.5596015916197504, 'Overall_Accu': 0.8993602216556907})
+(13704, 3, {'MLM_Loss': 2.390584289296924, 'MLM_Accu': 0.5600415677380245, 'Overall_Accu': 0.8994961535798415})
+(14846, 3, {'MLM_Loss': 2.387585725951972, 'MLM_Accu': 0.5604513339536737, 'Overall_Accu': 0.8996229306853047})
+(15988, 3, {'MLM_Loss': 2.3846184847532133, 'MLM_Accu': 0.5608536033502741, 'Overall_Accu': 0.8997484371942197})
+(17130, 3, {'MLM_Loss': 2.3818981611304255, 'MLM_Accu': 0.5612220855811444, 'Overall_Accu': 0.8998635373753001})
+(18272, 3, {'MLM_Loss': 2.379228340673898, 'MLM_Accu': 0.5615685232531705, 'Overall_Accu': 0.8999721824946674})
+(19414, 3, {'MLM_Loss': 2.376686217046319, 'MLM_Accu': 0.5619032516487616, 'Overall_Accu': 0.9000772497822691})
+(20556, 3, {'MLM_Loss': 2.374478389662884, 'MLM_Accu': 0.5621884485485978, 'Overall_Accu': 0.9001735813029887})
+(21698, 3, {'MLM_Loss': 2.372413463291029, 'MLM_Accu': 0.5624666915850577, 'Overall_Accu': 0.9002585668796343})
+(22840, 3, {'MLM_Loss': 2.370423294554257, 'MLM_Accu': 0.5627357343215027, 'Overall_Accu': 0.9003464990186184})
+(22843, 3, {'MLM_Loss': 2.3683995405832925, 'MLM_Accu': 0.568327089151353, 'Overall_Accu': 0.9018078446388245})
+
+
+
+Logs
+(1142, 1, {'MLM_Loss': 6.495212104399862, 'MLM_Accu': 0.2094580049402592, 'Overall_Accu': 0.6692320125766444})
+(2284, 1, {'MLM_Loss': 5.349877390051466, 'MLM_Accu': 0.28971684093987476, 'Overall_Accu': 0.7565079039963425})
+(3426, 1, {'MLM_Loss': 4.787496249855297, 'MLM_Accu': 0.33277935363868155, 'Overall_Accu': 0.789989885349391})
+(4568, 1, {'MLM_Loss': 4.445621587975427, 'MLM_Accu': 0.3602187081447132, 'Overall_Accu': 0.8083662414750034})
+(5710, 1, {'MLM_Loss': 4.211000314318376, 'MLM_Accu': 0.3796440939618186, 'Overall_Accu': 0.8201772607693025})
+(6852, 1, {'MLM_Loss': 4.037514046869711, 'MLM_Accu': 0.3943287933731269, 'Overall_Accu': 0.8285572275897525})
+(7994, 1, {'MLM_Loss': 3.903037346748527, 'MLM_Accu': 0.40594976522346493, 'Overall_Accu': 0.8348744910527979})
+(9136, 1, {'MLM_Loss': 3.794306864462889, 'MLM_Accu': 0.41550428398155137, 'Overall_Accu': 0.8398382642735166})
+(10278, 1, {'MLM_Loss': 3.7043294534072726, 'MLM_Accu': 0.4235638782985081, 'Overall_Accu': 0.8438827504131329})
+(11420, 1, {'MLM_Loss': 3.6287207212423107, 'MLM_Accu': 0.43039173797033453, 'Overall_Accu': 0.8472467234393916})
+(12562, 1, {'MLM_Loss': 3.5634058708219194, 'MLM_Accu': 0.4363745389553923, 'Overall_Accu': 0.8501032169773506})
+(13704, 1, {'MLM_Loss': 3.5067115225641645, 'MLM_Accu': 0.441615916416915, 'Overall_Accu': 0.8525766725099952})
+(14846, 1, {'MLM_Loss': 3.4566204804190916, 'MLM_Accu': 0.44629791907350497, 'Overall_Accu': 0.8547441801325892})
+(15988, 1, {'MLM_Loss': 3.411925034520627, 'MLM_Accu': 0.45050885592467427, 'Overall_Accu': 0.8566582615955272})
+(17130, 1, {'MLM_Loss': 3.371580661505343, 'MLM_Accu': 0.45434879815463347, 'Overall_Accu': 0.8583721174537088})
+(18272, 1, {'MLM_Loss': 3.335040187903552, 'MLM_Accu': 0.4578571544371308, 'Overall_Accu': 0.8599203095931116})
+(19414, 1, {'MLM_Loss': 3.301801668943069, 'MLM_Accu': 0.46106568382296836, 'Overall_Accu': 0.8613281467837497})
+(20556, 1, {'MLM_Loss': 3.27102995882658, 'MLM_Accu': 0.4640614500458832, 'Overall_Accu': 0.8626212247229188})
+(21698, 1, {'MLM_Loss': 3.2426270015866705, 'MLM_Accu': 0.46685276649228, 'Overall_Accu': 0.8638135264119804})
+(22840, 1, {'MLM_Loss': 3.21625007107045, 'MLM_Accu': 0.4694575127496014, 'Overall_Accu': 0.864918826808152})
+(22843, 1, {'MLM_Loss': 3.2161863119262066, 'MLM_Accu': 0.46946393064239433, 'Overall_Accu': 0.8649218173029952})
+(1142, 2, {'MLM_Loss': 2.693063502345108, 'MLM_Accu': 0.5214935247827118, 'Overall_Accu': 0.8867685308911553})
+(2284, 2, {'MLM_Loss': 2.68648547341235, 'MLM_Accu': 0.522321184702387, 'Overall_Accu': 0.8870774021342842})
+(3426, 2, {'MLM_Loss': 2.6786962309150897, 'MLM_Accu': 0.5233072415820628, 'Overall_Accu': 0.8874212164351346})
+(4568, 2, {'MLM_Loss': 2.6708680611567, 'MLM_Accu': 0.5242703836509094, 'Overall_Accu': 0.8877305380752126})
+(5710, 2, {'MLM_Loss': 2.6636860450804747, 'MLM_Accu': 0.5251814076654114, 'Overall_Accu': 0.8879968796114582})
+(6852, 2, {'MLM_Loss': 2.6570137468820643, 'MLM_Accu': 0.5259963750961009, 'Overall_Accu': 0.8882759673356734})
+(7994, 2, {'MLM_Loss': 2.6501678061956477, 'MLM_Accu': 0.526845709656308, 'Overall_Accu': 0.888577206509991})
+(9136, 2, {'MLM_Loss': 2.6431307602680243, 'MLM_Accu': 0.5277369654690105, 'Overall_Accu': 0.888861872790782})
+(10278, 2, {'MLM_Loss': 2.636467551600503, 'MLM_Accu': 0.5285615048466042, 'Overall_Accu': 0.8891376183118352})
+(11420, 2, {'MLM_Loss': 2.6297236382021794, 'MLM_Accu': 0.5294068498077005, 'Overall_Accu': 0.8894195371354732})
+(12562, 2, {'MLM_Loss': 2.6229814153779687, 'MLM_Accu': 0.5302506150988293, 'Overall_Accu': 0.8897007200875833})
+(13704, 2, {'MLM_Loss': 2.616229338703001, 'MLM_Accu': 0.531111034471707, 'Overall_Accu': 0.8899800334662911})
+(14846, 2, {'MLM_Loss': 2.6094774829238063, 'MLM_Accu': 0.5319656911450988, 'Overall_Accu': 0.8902616407789984})
+(15988, 2, {'MLM_Loss': 2.6030812910833694, 'MLM_Accu': 0.532761916712071, 'Overall_Accu': 0.8905268499321539})
+(17130, 2, {'MLM_Loss': 2.5965873108645035, 'MLM_Accu': 0.5335778723734544, 'Overall_Accu': 0.8907929462225753})
+(18272, 2, {'MLM_Loss': 2.59015998002892, 'MLM_Accu': 0.534384555827612, 'Overall_Accu': 0.8910599728938565})
+(19414, 2, {'MLM_Loss': 2.5838305599303637, 'MLM_Accu': 0.5351977121072268, 'Overall_Accu': 0.8913254951600528})
+(20556, 2, {'MLM_Loss': 2.577493950536127, 'MLM_Accu': 0.5360105898790166, 'Overall_Accu': 0.8915967820108929})
+(21698, 2, {'MLM_Loss': 2.5713071596326977, 'MLM_Accu': 0.5367934110747195, 'Overall_Accu': 0.891852968169725})
+(22840, 2, {'MLM_Loss': 2.5651941044526883, 'MLM_Accu': 0.5375776239431008, 'Overall_Accu': 0.8921143227251925})
+(22843, 2, {'MLM_Loss': 2.565180410860992, 'MLM_Accu': 0.5375791766287258, 'Overall_Accu': 0.8921149354841451})
+(1142, 3, {'MLM_Loss': 2.434807167370556, 'MLM_Accu': 0.5541182463098113, 'Overall_Accu': 0.8975932713982936})
+(2284, 3, {'MLM_Loss': 2.4298607865690993, 'MLM_Accu': 0.5547442398639147, 'Overall_Accu': 0.8978069579121111})
+(3426, 3, {'MLM_Loss': 2.4255377178782247, 'MLM_Accu': 0.5552963721111921, 'Overall_Accu': 0.8979602192169174})
+(4568, 3, {'MLM_Loss': 2.4210641757828153, 'MLM_Accu': 0.5559000246579097, 'Overall_Accu': 0.89815293960991})
+(5710, 3, {'MLM_Loss': 2.4172085248442756, 'MLM_Accu': 0.5564091946844874, 'Overall_Accu': 0.8983223359033654})
+(6852, 3, {'MLM_Loss': 2.4126120229875294, 'MLM_Accu': 0.5570413304119862, 'Overall_Accu': 0.8985193610817669})
+(7994, 3, {'MLM_Loss': 2.408867817477403, 'MLM_Accu': 0.557553285601916, 'Overall_Accu': 0.8986971954390326})
+(9136, 3, {'MLM_Loss': 2.4049455896933365, 'MLM_Accu': 0.5580782070299267, 'Overall_Accu': 0.8988610700412207})
+(10278, 3, {'MLM_Loss': 2.401262076593704, 'MLM_Accu': 0.5585920444361128, 'Overall_Accu': 0.8990310090053039})
+(11420, 3, {'MLM_Loss': 2.3975391138873574, 'MLM_Accu': 0.5591006027837979, 'Overall_Accu': 0.8992046870147706})
+(12562, 3, {'MLM_Loss': 2.393867012023789, 'MLM_Accu': 0.5596015916197504, 'Overall_Accu': 0.8993602216556907})
+(13704, 3, {'MLM_Loss': 2.390584289296924, 'MLM_Accu': 0.5600415677380245, 'Overall_Accu': 0.8994961535798415})
+(14846, 3, {'MLM_Loss': 2.387585725951972, 'MLM_Accu': 0.5604513339536737, 'Overall_Accu': 0.8996229306853047})
+(15988, 3, {'MLM_Loss': 2.3846184847532133, 'MLM_Accu': 0.5608536033502741, 'Overall_Accu': 0.8997484371942197})
+(17130, 3, {'MLM_Loss': 2.3818981611304255, 'MLM_Accu': 0.5612220855811444, 'Overall_Accu': 0.8998635373753001})
+(18272, 3, {'MLM_Loss': 2.379228340673898, 'MLM_Accu': 0.5615685232531705, 'Overall_Accu': 0.8999721824946674})
+(19414, 3, {'MLM_Loss': 2.376686217046319, 'MLM_Accu': 0.5619032516487616, 'Overall_Accu': 0.9000772497822691})
+(20556, 3, {'MLM_Loss': 2.374478389662884, 'MLM_Accu': 0.5621884485485978, 'Overall_Accu': 0.9001735813029887})
+(21698, 3, {'MLM_Loss': 2.372413463291029, 'MLM_Accu': 0.5624666915850577, 'Overall_Accu': 0.9002585668796343})
+(22840, 3, {'MLM_Loss': 2.370423294554257, 'MLM_Accu': 0.5627357343215027, 'Overall_Accu': 0.9003464990186184})
+(22843, 3, {'MLM_Loss': 2.3704230287720955, 'MLM_Accu': 0.5627364686411844, 'Overall_Accu': 0.9003466909389818})

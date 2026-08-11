@@ -1,0 +1,341 @@
+nohup: ignoring input
+dict_keys(['input_ids', 'attention_mask']) dict_keys(['input_ids', 'attention_mask'])
+tensor([[    2,  1232,   205,  ...,     0,     0,     0],
+        [    2,  3220,   917,  ...,     3,     0,     0],
+        [    2,  2025,  2886,  ...,     0,     0,     0],
+        ...,
+        [    2,  1594,    17,  ..., 30274, 17276,     3],
+        [    2,  2161,  1333,  ...,     0,     0,     0],
+        [    2,   205,  1014,  ...,     0,     0,     0]], dtype=torch.int16)
+tensor([[False, False, False,  ...,  True,  True,  True],
+        [False, False, False,  ..., False,  True,  True],
+        [False, False, False,  ...,  True,  True,  True],
+        ...,
+        [False, False, False,  ..., False, False, False],
+        [False, False, False,  ...,  True,  True,  True],
+        [False, False, False,  ...,  True,  True,  True]])
+tensor([[    2,   205,  6811,  ..., 22850,  3467,     3],
+        [    2,   964,   927,  ...,  4296,  1557,     3],
+        [    2,  2545,    65,  ...,     0,     0,     0],
+        ...,
+        [    2,  7513,   794,  ..., 12790, 15179,     3],
+        [    2,  3131,  1916,  ...,  1194,  5236,     3],
+        [    2,  9341,  1838,  ...,  2545,    65,     3]], dtype=torch.int16)
+tensor([[False, False, False,  ..., False, False, False],
+        [False, False, False,  ..., False, False, False],
+        [False, False, False,  ...,  True,  True,  True],
+        ...,
+        [False, False, False,  ..., False, False, False],
+        [False, False, False,  ..., False, False, False],
+        [False, False, False,  ..., False, False, False]])
+EncoderOnly(
+  (Embead): BERTmbeadings(
+    (Embead): Embedding(32000, 196, padding_idx=0)
+    (PosEmbead): Embedding(128, 196)
+  )
+  (Blocks): ModuleList(
+    (0-49): 50 x EncoderBLock(
+      (Attantion): MultiheadAttention(
+        (out_proj): NonDynamicallyQuantizableLinear(in_features=196, out_features=196, bias=True)
+      )
+      (MLP): Sequential(
+        (0): Linear(in_features=196, out_features=784, bias=True)
+        (1): GELU(approximate='none')
+        (2): Linear(in_features=784, out_features=196, bias=True)
+      )
+      (Norm1): LayerNorm((196,), eps=1e-05, elementwise_affine=True)
+      (Norm2): LayerNorm((196,), eps=1e-05, elementwise_affine=True)
+      (Drop1): Dropout(p=0.1, inplace=True)
+      (Drop2): Dropout(p=0.1, inplace=True)
+    )
+  )
+  (MLM): MaskedLangModeling(
+    (MLP): Sequential(
+      (0): LayerNorm((196,), eps=1e-05, elementwise_affine=True)
+      (1): Linear(in_features=196, out_features=196, bias=True)
+      (2): GELU(approximate='none')
+      (3): LayerNorm((196,), eps=1e-05, elementwise_affine=True)
+    )
+    (Pread): Linear(in_features=196, out_features=32000, bias=True)
+  )
+)
+1
+Skipped param of shape: torch.Size([32000, 196]) in module 0
+Skipped param of shape: torch.Size([32000, 196]) in module 2
+Epoch Number: 1 / 3
+Training
+Step 1521,Epoch 1: {'MLM_Loss': '7.330712', 'MLM_Accu': '0.145389', 'Overall_Accu': '0.573423'}
+Step 3043,Epoch 1: {'MLM_Loss': '6.305213', 'MLM_Accu': '0.215198', 'Overall_Accu': '0.688805'}
+Step 4565,Epoch 1: {'MLM_Loss': '5.629513', 'MLM_Accu': '0.263291', 'Overall_Accu': '0.736061'}
+Step 6087,Epoch 1: {'MLM_Loss': '5.177052', 'MLM_Accu': '0.298327', 'Overall_Accu': '0.763157'}
+Step 7609,Epoch 1: {'MLM_Loss': '4.854477', 'MLM_Accu': '0.324434', 'Overall_Accu': '0.781027'}
+Step 9131,Epoch 1: {'MLM_Loss': '4.611276', 'MLM_Accu': '0.344732', 'Overall_Accu': '0.793946'}
+Step 10653,Epoch 1: {'MLM_Loss': '4.419611', 'MLM_Accu': '0.361103', 'Overall_Accu': '0.803841'}
+Step 12175,Epoch 1: {'MLM_Loss': '4.264074', 'MLM_Accu': '0.374623', 'Overall_Accu': '0.811684'}
+Step 13697,Epoch 1: {'MLM_Loss': '4.135209', 'MLM_Accu': '0.386012', 'Overall_Accu': '0.818084'}
+Step 15219,Epoch 1: {'MLM_Loss': '4.026164', 'MLM_Accu': '0.395790', 'Overall_Accu': '0.823450'}
+Step 16741,Epoch 1: {'MLM_Loss': '3.932442', 'MLM_Accu': '0.404277', 'Overall_Accu': '0.828020'}
+Step 18263,Epoch 1: {'MLM_Loss': '3.850958', 'MLM_Accu': '0.411719', 'Overall_Accu': '0.831957'}
+Step 19785,Epoch 1: {'MLM_Loss': '3.778868', 'MLM_Accu': '0.418384', 'Overall_Accu': '0.835418'}
+Step 21307,Epoch 1: {'MLM_Loss': '3.714680', 'MLM_Accu': '0.424374', 'Overall_Accu': '0.838483'}
+Step 22829,Epoch 1: {'MLM_Loss': '3.656913', 'MLM_Accu': '0.429830', 'Overall_Accu': '0.841217'}
+Step 24351,Epoch 1: {'MLM_Loss': '3.604771', 'MLM_Accu': '0.434781', 'Overall_Accu': '0.843677'}
+Step 25873,Epoch 1: {'MLM_Loss': '3.557248', 'MLM_Accu': '0.439323', 'Overall_Accu': '0.845917'}
+Step 27395,Epoch 1: {'MLM_Loss': '3.513764', 'MLM_Accu': '0.443513', 'Overall_Accu': '0.847952'}
+Step 28917,Epoch 1: {'MLM_Loss': '3.473713', 'MLM_Accu': '0.447383', 'Overall_Accu': '0.849815'}
+Step 30439,Epoch 1: {'MLM_Loss': '3.436728', 'MLM_Accu': '0.450995', 'Overall_Accu': '0.851536'}
+Step 30457,Epoch 1: {'MLM_Loss': '3.436304', 'MLM_Accu': '0.451038', 'Overall_Accu': '0.851557'}
+Validation
+Step 379,Epoch 1: {'MLM_Loss': '2.646625', 'MLM_Accu': '0.531658', 'Overall_Accu': '0.891006'}
+Step 759,Epoch 1: {'MLM_Loss': '2.646454', 'MLM_Accu': '0.531823', 'Overall_Accu': '0.890984'}
+Step 1139,Epoch 1: {'MLM_Loss': '2.644866', 'MLM_Accu': '0.531936', 'Overall_Accu': '0.891006'}
+Step 1519,Epoch 1: {'MLM_Loss': '2.644973', 'MLM_Accu': '0.531826', 'Overall_Accu': '0.890975'}
+Step 1899,Epoch 1: {'MLM_Loss': '2.645766', 'MLM_Accu': '0.531631', 'Overall_Accu': '0.890917'}
+Step 2279,Epoch 1: {'MLM_Loss': '2.646266', 'MLM_Accu': '0.531562', 'Overall_Accu': '0.890890'}
+Step 2659,Epoch 1: {'MLM_Loss': '2.645708', 'MLM_Accu': '0.531632', 'Overall_Accu': '0.890912'}
+Step 3039,Epoch 1: {'MLM_Loss': '2.645309', 'MLM_Accu': '0.531694', 'Overall_Accu': '0.890937'}
+Step 3419,Epoch 1: {'MLM_Loss': '2.644915', 'MLM_Accu': '0.531763', 'Overall_Accu': '0.890966'}
+Step 3799,Epoch 1: {'MLM_Loss': '2.644640', 'MLM_Accu': '0.531823', 'Overall_Accu': '0.890985'}
+Step 4179,Epoch 1: {'MLM_Loss': '2.644581', 'MLM_Accu': '0.531820', 'Overall_Accu': '0.890984'}
+Step 4559,Epoch 1: {'MLM_Loss': '2.644807', 'MLM_Accu': '0.531793', 'Overall_Accu': '0.890974'}
+Step 4939,Epoch 1: {'MLM_Loss': '2.644772', 'MLM_Accu': '0.531792', 'Overall_Accu': '0.890978'}
+Step 5319,Epoch 1: {'MLM_Loss': '2.644871', 'MLM_Accu': '0.531777', 'Overall_Accu': '0.890975'}
+Step 5699,Epoch 1: {'MLM_Loss': '2.644866', 'MLM_Accu': '0.531773', 'Overall_Accu': '0.890972'}
+Step 6079,Epoch 1: {'MLM_Loss': '2.644834', 'MLM_Accu': '0.531782', 'Overall_Accu': '0.890972'}
+Step 6459,Epoch 1: {'MLM_Loss': '2.644921', 'MLM_Accu': '0.531762', 'Overall_Accu': '0.890968'}
+Step 6839,Epoch 1: {'MLM_Loss': '2.644938', 'MLM_Accu': '0.531754', 'Overall_Accu': '0.890967'}
+Step 7219,Epoch 1: {'MLM_Loss': '2.644837', 'MLM_Accu': '0.531766', 'Overall_Accu': '0.890970'}
+Step 7599,Epoch 1: {'MLM_Loss': '2.644793', 'MLM_Accu': '0.531770', 'Overall_Accu': '0.890970'}
+Step 7614,Epoch 1: {'MLM_Loss': '2.644758', 'MLM_Accu': '0.531772', 'Overall_Accu': '0.890970'}
+Epoch Number: 2 / 3
+Training
+Step 1521,Epoch 2: {'MLM_Loss': '2.715394', 'MLM_Accu': '0.521739', 'Overall_Accu': '0.884966'}
+Step 3043,Epoch 2: {'MLM_Loss': '2.704848', 'MLM_Accu': '0.523031', 'Overall_Accu': '0.885344'}
+Step 4565,Epoch 2: {'MLM_Loss': '2.696711', 'MLM_Accu': '0.524054', 'Overall_Accu': '0.885733'}
+Step 6087,Epoch 2: {'MLM_Loss': '2.688433', 'MLM_Accu': '0.525114', 'Overall_Accu': '0.886064'}
+Step 7609,Epoch 2: {'MLM_Loss': '2.680288', 'MLM_Accu': '0.526118', 'Overall_Accu': '0.886430'}
+Step 9131,Epoch 2: {'MLM_Loss': '2.672993', 'MLM_Accu': '0.527033', 'Overall_Accu': '0.886715'}
+Step 10653,Epoch 2: {'MLM_Loss': '2.665441', 'MLM_Accu': '0.527984', 'Overall_Accu': '0.887034'}
+Step 12175,Epoch 2: {'MLM_Loss': '2.658148', 'MLM_Accu': '0.528884', 'Overall_Accu': '0.887321'}
+Step 13697,Epoch 2: {'MLM_Loss': '2.651336', 'MLM_Accu': '0.529728', 'Overall_Accu': '0.887608'}
+Step 15219,Epoch 2: {'MLM_Loss': '2.644350', 'MLM_Accu': '0.530613', 'Overall_Accu': '0.887904'}
+Step 16741,Epoch 2: {'MLM_Loss': '2.637621', 'MLM_Accu': '0.531451', 'Overall_Accu': '0.888188'}
+Step 18263,Epoch 2: {'MLM_Loss': '2.631007', 'MLM_Accu': '0.532281', 'Overall_Accu': '0.888469'}
+Step 19785,Epoch 2: {'MLM_Loss': '2.624799', 'MLM_Accu': '0.533078', 'Overall_Accu': '0.888730'}
+Step 21307,Epoch 2: {'MLM_Loss': '2.618545', 'MLM_Accu': '0.533877', 'Overall_Accu': '0.888995'}
+Step 22829,Epoch 2: {'MLM_Loss': '2.612353', 'MLM_Accu': '0.534662', 'Overall_Accu': '0.889254'}
+Step 24351,Epoch 2: {'MLM_Loss': '2.606220', 'MLM_Accu': '0.535445', 'Overall_Accu': '0.889514'}
+Step 25873,Epoch 2: {'MLM_Loss': '2.600361', 'MLM_Accu': '0.536184', 'Overall_Accu': '0.889757'}
+Step 27395,Epoch 2: {'MLM_Loss': '2.594587', 'MLM_Accu': '0.536928', 'Overall_Accu': '0.889998'}
+Step 28917,Epoch 2: {'MLM_Loss': '2.588917', 'MLM_Accu': '0.537652', 'Overall_Accu': '0.890236'}
+Step 30439,Epoch 2: {'MLM_Loss': '2.583487', 'MLM_Accu': '0.538344', 'Overall_Accu': '0.890470'}
+Step 30457,Epoch 2: {'MLM_Loss': '2.583408', 'MLM_Accu': '0.538355', 'Overall_Accu': '0.890473'}
+Validation
+Step 379,Epoch 2: {'MLM_Loss': '2.380472', 'MLM_Accu': '0.565427', 'Overall_Accu': '0.900465'}
+Step 759,Epoch 2: {'MLM_Loss': '2.380438', 'MLM_Accu': '0.565684', 'Overall_Accu': '0.900429'}
+Step 1139,Epoch 2: {'MLM_Loss': '2.379937', 'MLM_Accu': '0.565747', 'Overall_Accu': '0.900497'}
+Step 1519,Epoch 2: {'MLM_Loss': '2.380240', 'MLM_Accu': '0.565618', 'Overall_Accu': '0.900466'}
+Step 1899,Epoch 2: {'MLM_Loss': '2.381545', 'MLM_Accu': '0.565528', 'Overall_Accu': '0.900414'}
+Step 2279,Epoch 2: {'MLM_Loss': '2.381159', 'MLM_Accu': '0.565571', 'Overall_Accu': '0.900430'}
+Step 2659,Epoch 2: {'MLM_Loss': '2.380545', 'MLM_Accu': '0.565644', 'Overall_Accu': '0.900457'}
+Step 3039,Epoch 2: {'MLM_Loss': '2.379936', 'MLM_Accu': '0.565760', 'Overall_Accu': '0.900475'}
+Step 3419,Epoch 2: {'MLM_Loss': '2.379850', 'MLM_Accu': '0.565752', 'Overall_Accu': '0.900474'}
+Step 3799,Epoch 2: {'MLM_Loss': '2.379703', 'MLM_Accu': '0.565751', 'Overall_Accu': '0.900477'}
+Step 4179,Epoch 2: {'MLM_Loss': '2.379600', 'MLM_Accu': '0.565742', 'Overall_Accu': '0.900472'}
+Step 4559,Epoch 2: {'MLM_Loss': '2.380024', 'MLM_Accu': '0.565694', 'Overall_Accu': '0.900457'}
+Step 4939,Epoch 2: {'MLM_Loss': '2.380198', 'MLM_Accu': '0.565678', 'Overall_Accu': '0.900449'}
+Step 5319,Epoch 2: {'MLM_Loss': '2.380375', 'MLM_Accu': '0.565665', 'Overall_Accu': '0.900447'}
+Step 5699,Epoch 2: {'MLM_Loss': '2.380182', 'MLM_Accu': '0.565681', 'Overall_Accu': '0.900456'}
+Step 6079,Epoch 2: {'MLM_Loss': '2.380064', 'MLM_Accu': '0.565694', 'Overall_Accu': '0.900456'}
+Step 6459,Epoch 2: {'MLM_Loss': '2.380165', 'MLM_Accu': '0.565678', 'Overall_Accu': '0.900457'}
+Step 6839,Epoch 2: {'MLM_Loss': '2.380124', 'MLM_Accu': '0.565707', 'Overall_Accu': '0.900465'}
+Step 7219,Epoch 2: {'MLM_Loss': '2.379960', 'MLM_Accu': '0.565738', 'Overall_Accu': '0.900473'}
+Step 7599,Epoch 2: {'MLM_Loss': '2.379902', 'MLM_Accu': '0.565752', 'Overall_Accu': '0.900476'}
+Step 7614,Epoch 2: {'MLM_Loss': '2.379946', 'MLM_Accu': '0.565745', 'Overall_Accu': '0.900474'}
+Epoch Number: 3 / 3
+Training
+Step 1521,Epoch 3: {'MLM_Loss': '2.466440', 'MLM_Accu': '0.553261', 'Overall_Accu': '0.895490'}
+Step 3043,Epoch 3: {'MLM_Loss': '2.461298', 'MLM_Accu': '0.553858', 'Overall_Accu': '0.895653'}
+Step 4565,Epoch 3: {'MLM_Loss': '2.456810', 'MLM_Accu': '0.554438', 'Overall_Accu': '0.895829'}
+Step 6087,Epoch 3: {'MLM_Loss': '2.453151', 'MLM_Accu': '0.554970', 'Overall_Accu': '0.895992'}
+Step 7609,Epoch 3: {'MLM_Loss': '2.449679', 'MLM_Accu': '0.555454', 'Overall_Accu': '0.896148'}
+Step 9131,Epoch 3: {'MLM_Loss': '2.446814', 'MLM_Accu': '0.555845', 'Overall_Accu': '0.896289'}
+Step 10653,Epoch 3: {'MLM_Loss': '2.443447', 'MLM_Accu': '0.556292', 'Overall_Accu': '0.896439'}
+Step 12175,Epoch 3: {'MLM_Loss': '2.439943', 'MLM_Accu': '0.556771', 'Overall_Accu': '0.896593'}
+Step 13697,Epoch 3: {'MLM_Loss': '2.437263', 'MLM_Accu': '0.557135', 'Overall_Accu': '0.896698'}
+Step 15219,Epoch 3: {'MLM_Loss': '2.434388', 'MLM_Accu': '0.557526', 'Overall_Accu': '0.896832'}
+Step 16741,Epoch 3: {'MLM_Loss': '2.431543', 'MLM_Accu': '0.557905', 'Overall_Accu': '0.896951'}
+Step 18263,Epoch 3: {'MLM_Loss': '2.428754', 'MLM_Accu': '0.558275', 'Overall_Accu': '0.897077'}
+Step 19785,Epoch 3: {'MLM_Loss': '2.426131', 'MLM_Accu': '0.558632', 'Overall_Accu': '0.897190'}
+Step 21307,Epoch 3: {'MLM_Loss': '2.423722', 'MLM_Accu': '0.558971', 'Overall_Accu': '0.897297'}
+Step 22829,Epoch 3: {'MLM_Loss': '2.421483', 'MLM_Accu': '0.559277', 'Overall_Accu': '0.897391'}
+Step 24351,Epoch 3: {'MLM_Loss': '2.419368', 'MLM_Accu': '0.559560', 'Overall_Accu': '0.897480'}
+Step 25873,Epoch 3: {'MLM_Loss': '2.417428', 'MLM_Accu': '0.559821', 'Overall_Accu': '0.897567'}
+Step 27395,Epoch 3: {'MLM_Loss': '2.415688', 'MLM_Accu': '0.560051', 'Overall_Accu': '0.897642'}
+Step 28917,Epoch 3: {'MLM_Loss': '2.414035', 'MLM_Accu': '0.560275', 'Overall_Accu': '0.897720'}
+Step 30439,Epoch 3: {'MLM_Loss': '2.412479', 'MLM_Accu': '0.560481', 'Overall_Accu': '0.897790'}
+Step 30457,Epoch 3: {'MLM_Loss': '2.412466', 'MLM_Accu': '0.560483', 'Overall_Accu': '0.897791'}
+Validation
+Step 379,Epoch 3: {'MLM_Loss': '2.292192', 'MLM_Accu': '0.578048', 'Overall_Accu': '0.904657'}
+Step 759,Epoch 3: {'MLM_Loss': '2.290593', 'MLM_Accu': '0.578171', 'Overall_Accu': '0.904683'}
+Step 1139,Epoch 3: {'MLM_Loss': '2.289902', 'MLM_Accu': '0.578320', 'Overall_Accu': '0.904677'}
+Step 1519,Epoch 3: {'MLM_Loss': '2.290841', 'MLM_Accu': '0.578106', 'Overall_Accu': '0.904644'}
+Step 1899,Epoch 3: {'MLM_Loss': '2.291562', 'MLM_Accu': '0.578053', 'Overall_Accu': '0.904616'}
+Step 2279,Epoch 3: {'MLM_Loss': '2.291181', 'MLM_Accu': '0.578037', 'Overall_Accu': '0.904604'}
+Step 2659,Epoch 3: {'MLM_Loss': '2.291046', 'MLM_Accu': '0.578082', 'Overall_Accu': '0.904625'}
+Step 3039,Epoch 3: {'MLM_Loss': '2.291248', 'MLM_Accu': '0.578069', 'Overall_Accu': '0.904614'}
+Step 3419,Epoch 3: {'MLM_Loss': '2.290923', 'MLM_Accu': '0.578107', 'Overall_Accu': '0.904623'}
+Step 3799,Epoch 3: {'MLM_Loss': '2.291084', 'MLM_Accu': '0.578109', 'Overall_Accu': '0.904625'}
+Step 4179,Epoch 3: {'MLM_Loss': '2.290935', 'MLM_Accu': '0.578122', 'Overall_Accu': '0.904629'}
+Step 4559,Epoch 3: {'MLM_Loss': '2.291004', 'MLM_Accu': '0.578101', 'Overall_Accu': '0.904621'}
+Step 4939,Epoch 3: {'MLM_Loss': '2.291358', 'MLM_Accu': '0.578059', 'Overall_Accu': '0.904622'}
+Step 5319,Epoch 3: {'MLM_Loss': '2.291155', 'MLM_Accu': '0.578084', 'Overall_Accu': '0.904627'}
+Step 5699,Epoch 3: {'MLM_Loss': '2.291054', 'MLM_Accu': '0.578077', 'Overall_Accu': '0.904623'}
+Step 6079,Epoch 3: {'MLM_Loss': '2.291161', 'MLM_Accu': '0.578053', 'Overall_Accu': '0.904613'}
+Step 6459,Epoch 3: {'MLM_Loss': '2.291081', 'MLM_Accu': '0.578065', 'Overall_Accu': '0.904616'}
+Step 6839,Epoch 3: {'MLM_Loss': '2.291148', 'MLM_Accu': '0.578058', 'Overall_Accu': '0.904618'}
+Step 7219,Epoch 3: {'MLM_Loss': '2.291006', 'MLM_Accu': '0.578080', 'Overall_Accu': '0.904622'}
+Step 7599,Epoch 3: {'MLM_Loss': '2.290925', 'MLM_Accu': '0.578081', 'Overall_Accu': '0.904619'}
+Step 7614,Epoch 3: {'MLM_Loss': '2.290934', 'MLM_Accu': '0.578079', 'Overall_Accu': '0.904619'}
+
+
+
+Train Accuracy and Losses
+{'MLM_Loss': 3.4363037408380706, 'MLM_Accu': 0.45103781137555415, 'Overall_Accu': 0.8515572001593866}
+{'MLM_Loss': 2.583408185615178, 'MLM_Accu': 0.5383551388096359, 'Overall_Accu': 0.8904729537312126}
+{'MLM_Loss': 2.412466153233382, 'MLM_Accu': 0.5604826587447567, 'Overall_Accu': 0.8977909179680675}
+
+Test Accuracy and Losses
+{'MLM_Loss': 2.6447577812760894, 'MLM_Accu': 0.531771957287254, 'Overall_Accu': 0.8909703950856909}
+{'MLM_Loss': 2.3799458432338425, 'MLM_Accu': 0.5657450153415955, 'Overall_Accu': 0.9004742866429698}
+{'MLM_Loss': 2.2909338004324433, 'MLM_Accu': 0.5780790359897191, 'Overall_Accu': 0.904618617585045}
+
+Steps Acuracy Logs:
+(1522, 1, {'MLM_Loss': 7.330711601598192, 'MLM_Accu': 0.14538886030970055, 'Overall_Accu': 0.5734226167158115})
+(3044, 1, {'MLM_Loss': 5.279713783878225, 'MLM_Accu': 0.2850070569796413, 'Overall_Accu': 0.804187872524177})
+(4566, 1, {'MLM_Loss': 4.278114465313732, 'MLM_Accu': 0.3594774582304564, 'Overall_Accu': 0.8305721679278982})
+(6088, 1, {'MLM_Loss': 3.8196683403070155, 'MLM_Accu': 0.40343337138911556, 'Overall_Accu': 0.8444471645135911})
+(7610, 1, {'MLM_Loss': 3.564177609617843, 'MLM_Accu': 0.4288615125981646, 'Overall_Accu': 0.8525038598088178})
+(9132, 1, {'MLM_Loss': 3.395271117677831, 'MLM_Accu': 0.4462246859982201, 'Overall_Accu': 0.8585417137509396})
+(10654, 1, {'MLM_Loss': 3.2696182962786517, 'MLM_Accu': 0.45932931545999933, 'Overall_Accu': 0.8632104132867926})
+(12176, 1, {'MLM_Loss': 3.1753137459423137, 'MLM_Accu': 0.46925884109288474, 'Overall_Accu': 0.8665846432320549})
+(13698, 1, {'MLM_Loss': 3.1042938638142084, 'MLM_Accu': 0.4771269798552943, 'Overall_Accu': 0.8692864695375445})
+(15220, 1, {'MLM_Loss': 3.0447612822291026, 'MLM_Accu': 0.4837905659821281, 'Overall_Accu': 0.8717400922725141})
+(16742, 1, {'MLM_Loss': 2.9952152177945774, 'MLM_Accu': 0.48914869053291743, 'Overall_Accu': 0.8737246819065697})
+(18264, 1, {'MLM_Loss': 2.954639617152972, 'MLM_Accu': 0.49357921290413426, 'Overall_Accu': 0.8752628916509771})
+(19786, 1, {'MLM_Loss': 2.9137886964695214, 'MLM_Accu': 0.4983668743624155, 'Overall_Accu': 0.8769524415047021})
+(21308, 1, {'MLM_Loss': 2.8802359223209137, 'MLM_Accu': 0.5022478797001845, 'Overall_Accu': 0.8783318439545049})
+(22830, 1, {'MLM_Loss': 2.8481649302935006, 'MLM_Accu': 0.5062028437108781, 'Overall_Accu': 0.8794833154621952})
+(24352, 1, {'MLM_Loss': 2.822648709769631, 'MLM_Accu': 0.5090487242214939, 'Overall_Accu': 0.880585963873293})
+(25874, 1, {'MLM_Loss': 2.796881646896944, 'MLM_Accu': 0.5119897426937006, 'Overall_Accu': 0.8817588539693735})
+(27396, 1, {'MLM_Loss': 2.774538511045659, 'MLM_Accu': 0.5147468840480633, 'Overall_Accu': 0.8825438956628491})
+(28918, 1, {'MLM_Loss': 2.7527905174686467, 'MLM_Accu': 0.5170408486928326, 'Overall_Accu': 0.8833420733663006})
+(30440, 1, {'MLM_Loss': 2.7340110438568677, 'MLM_Accu': 0.5196341145171756, 'Overall_Accu': 0.8842418363388829})
+(30458, 1, {'MLM_Loss': 2.718925701247321, 'MLM_Accu': 0.5230592091878256, 'Overall_Accu': 0.8870022065109677})
+(1522, 2, {'MLM_Loss': 2.715394000969482, 'MLM_Accu': 0.5217389782374234, 'Overall_Accu': 0.8849659884022977})
+(3044, 2, {'MLM_Loss': 2.7048476325854764, 'MLM_Accu': 0.5230314857112267, 'Overall_Accu': 0.8853442640913927})
+(4566, 2, {'MLM_Loss': 2.696711022865347, 'MLM_Accu': 0.5240540309820145, 'Overall_Accu': 0.8857329486234113})
+(6088, 2, {'MLM_Loss': 2.688433088939869, 'MLM_Accu': 0.5251144526939999, 'Overall_Accu': 0.8860640472361666})
+(7610, 2, {'MLM_Loss': 2.6802878772382295, 'MLM_Accu': 0.5261180966113482, 'Overall_Accu': 0.8864301706738914})
+(9132, 2, {'MLM_Loss': 2.6729925762024953, 'MLM_Accu': 0.5270329561415755, 'Overall_Accu': 0.8867145222279251})
+(10654, 2, {'MLM_Loss': 2.6654408074060956, 'MLM_Accu': 0.5279842230164582, 'Overall_Accu': 0.887033924161101})
+(12176, 2, {'MLM_Loss': 2.6581481870621286, 'MLM_Accu': 0.5288836706953506, 'Overall_Accu': 0.8873210856091334})
+(13698, 2, {'MLM_Loss': 2.6513360256451937, 'MLM_Accu': 0.529728131540359, 'Overall_Accu': 0.8876081147947908})
+(15220, 2, {'MLM_Loss': 2.6443503958637016, 'MLM_Accu': 0.530613217764237, 'Overall_Accu': 0.8879036846243912})
+(16742, 2, {'MLM_Loss': 2.6376212692192484, 'MLM_Accu': 0.5314505267828211, 'Overall_Accu': 0.8881877168519939})
+(18264, 2, {'MLM_Loss': 2.6310071974300913, 'MLM_Accu': 0.532281379877503, 'Overall_Accu': 0.88846938648521})
+(19786, 2, {'MLM_Loss': 2.6247993857436622, 'MLM_Accu': 0.5330778573679522, 'Overall_Accu': 0.8887300874880131})
+(21308, 2, {'MLM_Loss': 2.6185445627307726, 'MLM_Accu': 0.5338771172316811, 'Overall_Accu': 0.8889950352296253})
+(22830, 2, {'MLM_Loss': 2.6123529802118375, 'MLM_Accu': 0.5346615049408764, 'Overall_Accu': 0.8892542925363458})
+(24352, 2, {'MLM_Loss': 2.606219832093953, 'MLM_Accu': 0.535444856818358, 'Overall_Accu': 0.8895135610297068})
+(25874, 2, {'MLM_Loss': 2.6003608552770108, 'MLM_Accu': 0.5361837158572087, 'Overall_Accu': 0.8897569609718546})
+(27396, 2, {'MLM_Loss': 2.59458709331406, 'MLM_Accu': 0.5369276984000919, 'Overall_Accu': 0.8899979781457883})
+(28918, 2, {'MLM_Loss': 2.5889167998026386, 'MLM_Accu': 0.5376518089413108, 'Overall_Accu': 0.8902363698836538})
+(30440, 2, {'MLM_Loss': 2.583486791250727, 'MLM_Accu': 0.53834399780486, 'Overall_Accu': 0.8904698026967425})
+(30458, 2, {'MLM_Loss': 2.4504773219426474, 'MLM_Accu': 0.5571958157751296, 'Overall_Accu': 0.8958017031351725})
+(1522, 3, {'MLM_Loss': 2.466440374058588, 'MLM_Accu': 0.553261191044468, 'Overall_Accu': 0.8954897236651721})
+(3044, 3, {'MLM_Loss': 2.4612978789245545, 'MLM_Accu': 0.5538581111193016, 'Overall_Accu': 0.8956527363572578})
+(4566, 3, {'MLM_Loss': 2.4568095043778095, 'MLM_Accu': 0.5544377773856568, 'Overall_Accu': 0.8958286409622414})
+(6088, 3, {'MLM_Loss': 2.4531511539072026, 'MLM_Accu': 0.5549704434445581, 'Overall_Accu': 0.8959924737077186})
+(7610, 3, {'MLM_Loss': 2.4496790512789253, 'MLM_Accu': 0.5554537466493422, 'Overall_Accu': 0.8961478613679257})
+(9132, 3, {'MLM_Loss': 2.446813908497385, 'MLM_Accu': 0.5558450944751048, 'Overall_Accu': 0.8962892008438688})
+(10654, 3, {'MLM_Loss': 2.443446638818216, 'MLM_Accu': 0.5562918569863944, 'Overall_Accu': 0.8964390832967868})
+(12176, 3, {'MLM_Loss': 2.4399430920393077, 'MLM_Accu': 0.5567713820432999, 'Overall_Accu': 0.8965927312265636})
+(13698, 3, {'MLM_Loss': 2.4372630680124274, 'MLM_Accu': 0.5571354361655401, 'Overall_Accu': 0.8966980105221646})
+(15220, 3, {'MLM_Loss': 2.4343878275461432, 'MLM_Accu': 0.5575261906083074, 'Overall_Accu': 0.8968316845018196})
+(16742, 3, {'MLM_Loss': 2.431543071172293, 'MLM_Accu': 0.5579046060528852, 'Overall_Accu': 0.8969511780071227})
+(18264, 3, {'MLM_Loss': 2.428754361950916, 'MLM_Accu': 0.5582753209249512, 'Overall_Accu': 0.897076509390361})
+(19786, 3, {'MLM_Loss': 2.4261310652800483, 'MLM_Accu': 0.5586320195227691, 'Overall_Accu': 0.8971897054101754})
+(21308, 3, {'MLM_Loss': 2.4237224685892826, 'MLM_Accu': 0.558970850363152, 'Overall_Accu': 0.8972972993535623})
+(22830, 3, {'MLM_Loss': 2.4214833772970836, 'MLM_Accu': 0.5592768621402899, 'Overall_Accu': 0.8973913785688616})
+(24352, 3, {'MLM_Loss': 2.41936817992375, 'MLM_Accu': 0.5595602811915054, 'Overall_Accu': 0.89748048751019})
+(25874, 3, {'MLM_Loss': 2.4174277642286044, 'MLM_Accu': 0.5598211599099334, 'Overall_Accu': 0.897566716149628})
+(27396, 3, {'MLM_Loss': 2.415688455479041, 'MLM_Accu': 0.5600513102521245, 'Overall_Accu': 0.8976416950339663})
+(28918, 3, {'MLM_Loss': 2.414034660669337, 'MLM_Accu': 0.5602748203932195, 'Overall_Accu': 0.8977198704589708})
+(30440, 3, {'MLM_Loss': 2.412478831845105, 'MLM_Accu': 0.5604810086523168, 'Overall_Accu': 0.8977904483656377})
+(30458, 3, {'MLM_Loss': 2.3910252120759754, 'MLM_Accu': 0.5632731484042274, 'Overall_Accu': 0.8985850678549873})
+
+Logs
+(1522, 1, {'MLM_Loss': 7.330711601598192, 'MLM_Accu': 0.14538886030970055, 'Overall_Accu': 0.5734226167158115})
+(3044, 1, {'MLM_Loss': 6.305212692738208, 'MLM_Accu': 0.21519795864467092, 'Overall_Accu': 0.6888052446199943})
+(4566, 1, {'MLM_Loss': 5.629513283596716, 'MLM_Accu': 0.2632911251732661, 'Overall_Accu': 0.736060885722629})
+(6088, 1, {'MLM_Loss': 5.177052047774291, 'MLM_Accu': 0.29832668672722845, 'Overall_Accu': 0.7631574554203695})
+(7610, 1, {'MLM_Loss': 4.854477160143001, 'MLM_Accu': 0.32443365190141565, 'Overall_Accu': 0.7810267362980592})
+(9132, 1, {'MLM_Loss': 4.611276153065473, 'MLM_Accu': 0.34473215758421644, 'Overall_Accu': 0.7939458992068725})
+(10654, 1, {'MLM_Loss': 4.41961074495307, 'MLM_Accu': 0.3611031801378997, 'Overall_Accu': 0.8038408297897183})
+(12176, 1, {'MLM_Loss': 4.264073620076726, 'MLM_Accu': 0.37462263775727284, 'Overall_Accu': 0.8116838064700104})
+(13698, 1, {'MLM_Loss': 4.135209202714224, 'MLM_Accu': 0.3860120091014974, 'Overall_Accu': 0.818084102366403})
+(15220, 1, {'MLM_Loss': 4.026164410665712, 'MLM_Accu': 0.3957898647895605, 'Overall_Accu': 0.8234497013570141})
+(16742, 1, {'MLM_Loss': 3.932441756768336, 'MLM_Accu': 0.40427703076622934, 'Overall_Accu': 0.8280201541342465})
+(18264, 1, {'MLM_Loss': 3.850958245133722, 'MLM_Accu': 0.4117188792777214, 'Overall_Accu': 0.8319570489273074})
+(19786, 1, {'MLM_Loss': 3.7788682798518605, 'MLM_Accu': 0.4183841096688517, 'Overall_Accu': 0.8354182329717224})
+(21308, 1, {'MLM_Loss': 3.7146802543139357, 'MLM_Accu': 0.4243743789568041, 'Overall_Accu': 0.8384834908990639})
+(22830, 1, {'MLM_Loss': 3.6569125660459068, 'MLM_Accu': 0.429829609940409, 'Overall_Accu': 0.8412168125366061})
+(24352, 1, {'MLM_Loss': 3.6047710750286397, 'MLM_Accu': 0.4347808045829768, 'Overall_Accu': 0.843677384495149})
+(25874, 1, {'MLM_Loss': 3.557248167491481, 'MLM_Accu': 0.4393225068247841, 'Overall_Accu': 0.8459174709348092})
+(27396, 1, {'MLM_Loss': 3.5137642976889354, 'MLM_Accu': 0.44351275000385515, 'Overall_Accu': 0.8479522723085893})
+(28918, 1, {'MLM_Loss': 3.4737130460983936, 'MLM_Accu': 0.44738264993485394, 'Overall_Accu': 0.8498148934168899})
+(30440, 1, {'MLM_Loss': 3.4367279459863176, 'MLM_Accu': 0.45099522316397006, 'Overall_Accu': 0.8515362405629895})
+(30458, 1, {'MLM_Loss': 3.4363037408380706, 'MLM_Accu': 0.45103781137555415, 'Overall_Accu': 0.8515572001593866})
+(1522, 2, {'MLM_Loss': 2.715394000969482, 'MLM_Accu': 0.5217389782374234, 'Overall_Accu': 0.8849659884022977})
+(3044, 2, {'MLM_Loss': 2.7048476325854764, 'MLM_Accu': 0.5230314857112267, 'Overall_Accu': 0.8853442640913927})
+(4566, 2, {'MLM_Loss': 2.696711022865347, 'MLM_Accu': 0.5240540309820145, 'Overall_Accu': 0.8857329486234113})
+(6088, 2, {'MLM_Loss': 2.688433088939869, 'MLM_Accu': 0.5251144526939999, 'Overall_Accu': 0.8860640472361666})
+(7610, 2, {'MLM_Loss': 2.6802878772382295, 'MLM_Accu': 0.5261180966113482, 'Overall_Accu': 0.8864301706738914})
+(9132, 2, {'MLM_Loss': 2.6729925762024953, 'MLM_Accu': 0.5270329561415755, 'Overall_Accu': 0.8867145222279251})
+(10654, 2, {'MLM_Loss': 2.6654408074060956, 'MLM_Accu': 0.5279842230164582, 'Overall_Accu': 0.887033924161101})
+(12176, 2, {'MLM_Loss': 2.6581481870621286, 'MLM_Accu': 0.5288836706953506, 'Overall_Accu': 0.8873210856091334})
+(13698, 2, {'MLM_Loss': 2.6513360256451937, 'MLM_Accu': 0.529728131540359, 'Overall_Accu': 0.8876081147947908})
+(15220, 2, {'MLM_Loss': 2.6443503958637016, 'MLM_Accu': 0.530613217764237, 'Overall_Accu': 0.8879036846243912})
+(16742, 2, {'MLM_Loss': 2.6376212692192484, 'MLM_Accu': 0.5314505267828211, 'Overall_Accu': 0.8881877168519939})
+(18264, 2, {'MLM_Loss': 2.6310071974300913, 'MLM_Accu': 0.532281379877503, 'Overall_Accu': 0.88846938648521})
+(19786, 2, {'MLM_Loss': 2.6247993857436622, 'MLM_Accu': 0.5330778573679522, 'Overall_Accu': 0.8887300874880131})
+(21308, 2, {'MLM_Loss': 2.6185445627307726, 'MLM_Accu': 0.5338771172316811, 'Overall_Accu': 0.8889950352296253})
+(22830, 2, {'MLM_Loss': 2.6123529802118375, 'MLM_Accu': 0.5346615049408764, 'Overall_Accu': 0.8892542925363458})
+(24352, 2, {'MLM_Loss': 2.606219832093953, 'MLM_Accu': 0.535444856818358, 'Overall_Accu': 0.8895135610297068})
+(25874, 2, {'MLM_Loss': 2.6003608552770108, 'MLM_Accu': 0.5361837158572087, 'Overall_Accu': 0.8897569609718546})
+(27396, 2, {'MLM_Loss': 2.59458709331406, 'MLM_Accu': 0.5369276984000919, 'Overall_Accu': 0.8899979781457883})
+(28918, 2, {'MLM_Loss': 2.5889167998026386, 'MLM_Accu': 0.5376518089413108, 'Overall_Accu': 0.8902363698836538})
+(30440, 2, {'MLM_Loss': 2.583486791250727, 'MLM_Accu': 0.53834399780486, 'Overall_Accu': 0.8904698026967425})
+(30458, 2, {'MLM_Loss': 2.583408185615178, 'MLM_Accu': 0.5383551388096359, 'Overall_Accu': 0.8904729537312126})
+(1522, 3, {'MLM_Loss': 2.466440374058588, 'MLM_Accu': 0.553261191044468, 'Overall_Accu': 0.8954897236651721})
+(3044, 3, {'MLM_Loss': 2.4612978789245545, 'MLM_Accu': 0.5538581111193016, 'Overall_Accu': 0.8956527363572578})
+(4566, 3, {'MLM_Loss': 2.4568095043778095, 'MLM_Accu': 0.5544377773856568, 'Overall_Accu': 0.8958286409622414})
+(6088, 3, {'MLM_Loss': 2.4531511539072026, 'MLM_Accu': 0.5549704434445581, 'Overall_Accu': 0.8959924737077186})
+(7610, 3, {'MLM_Loss': 2.4496790512789253, 'MLM_Accu': 0.5554537466493422, 'Overall_Accu': 0.8961478613679257})
+(9132, 3, {'MLM_Loss': 2.446813908497385, 'MLM_Accu': 0.5558450944751048, 'Overall_Accu': 0.8962892008438688})
+(10654, 3, {'MLM_Loss': 2.443446638818216, 'MLM_Accu': 0.5562918569863944, 'Overall_Accu': 0.8964390832967868})
+(12176, 3, {'MLM_Loss': 2.4399430920393077, 'MLM_Accu': 0.5567713820432999, 'Overall_Accu': 0.8965927312265636})
+(13698, 3, {'MLM_Loss': 2.4372630680124274, 'MLM_Accu': 0.5571354361655401, 'Overall_Accu': 0.8966980105221646})
+(15220, 3, {'MLM_Loss': 2.4343878275461432, 'MLM_Accu': 0.5575261906083074, 'Overall_Accu': 0.8968316845018196})
+(16742, 3, {'MLM_Loss': 2.431543071172293, 'MLM_Accu': 0.5579046060528852, 'Overall_Accu': 0.8969511780071227})
+(18264, 3, {'MLM_Loss': 2.428754361950916, 'MLM_Accu': 0.5582753209249512, 'Overall_Accu': 0.897076509390361})
+(19786, 3, {'MLM_Loss': 2.4261310652800483, 'MLM_Accu': 0.5586320195227691, 'Overall_Accu': 0.8971897054101754})
+(21308, 3, {'MLM_Loss': 2.4237224685892826, 'MLM_Accu': 0.558970850363152, 'Overall_Accu': 0.8972972993535623})
+(22830, 3, {'MLM_Loss': 2.4214833772970836, 'MLM_Accu': 0.5592768621402899, 'Overall_Accu': 0.8973913785688616})
+(24352, 3, {'MLM_Loss': 2.41936817992375, 'MLM_Accu': 0.5595602811915054, 'Overall_Accu': 0.89748048751019})
+(25874, 3, {'MLM_Loss': 2.4174277642286044, 'MLM_Accu': 0.5598211599099334, 'Overall_Accu': 0.897566716149628})
+(27396, 3, {'MLM_Loss': 2.415688455479041, 'MLM_Accu': 0.5600513102521245, 'Overall_Accu': 0.8976416950339663})
+(28918, 3, {'MLM_Loss': 2.414034660669337, 'MLM_Accu': 0.5602748203932195, 'Overall_Accu': 0.8977198704589708})
+(30440, 3, {'MLM_Loss': 2.412478831845105, 'MLM_Accu': 0.5604810086523168, 'Overall_Accu': 0.8977904483656377})
+(30458, 3, {'MLM_Loss': 2.412466153233382, 'MLM_Accu': 0.5604826587447567, 'Overall_Accu': 0.8977909179680675})
