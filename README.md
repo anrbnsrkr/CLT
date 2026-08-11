@@ -1,1 +1,2 @@
-A RoBERTa  transformer architecture that uses (1/l)^g residual multiplication, where g follows a decay schedule, and l is the lth layer. Trained on a Bengali dataset.
+A RoBERTa  transformer architecture that uses harmonic residual multiplication.
+To run the code, please just copy the correct files and datasets to chosen model and run the code to for experemnts.
